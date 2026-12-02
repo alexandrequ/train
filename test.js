@@ -101,7 +101,7 @@ for (const [needle, label] of [
   ['id="contact"',       '#contact section'],
   ['id="storyModal"',    'story modal'],
   ['id="shareModal"',    'share modal'],
-  ['src="script.js"',    'script.js reference'],
+  ['src="script.js',     'script.js reference'],   // may carry a ?v= cache-buster
   ['href="styles.css"',  'styles.css reference'],
   ['lang="fr"',          'lang="fr"'],
 ])
@@ -118,7 +118,7 @@ for (const [needle, label] of [
   ['id="contact"',           '#contact section'],
   ['id="storyModal"',        'story modal'],
   ['id="shareModal"',        'share modal'],
-  ['src="../script.js"',     '../script.js reference'],
+  ['src="../script.js',      '../script.js reference'],   // may carry a ?v= cache-buster
   ['href="../styles.css"',   '../styles.css reference'],
   ['lang="en"',              'lang="en"'],
 ])
