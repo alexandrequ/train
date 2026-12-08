@@ -1,0 +1,44 @@
+name: Build story pages
+
+# Régénère histoire/<code>/, en/histoire/<code>/ et sitemap.xml
+# dès qu'un récit est ajouté ou modifié (ex. publication depuis l'admin).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'stories/**'
+      - 'histoire/index.html'
+      - 'en/histoire/index.html'
+      - 'tools/build-stories.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-stories
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historique complet : dates de mise à jour du sitemap
+
+      - name: Generate story pages
+        run: node tools/build-stories.js
+
+      - name: Commit generated pages
+        run: |
+          git add -A histoire en/histoire sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Rien à mettre à jour"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate story pages"
+          git pull --rebase
+          git push

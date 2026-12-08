@@ -491,7 +491,7 @@ if (!window.RS_STORY_PAGE) {
 function openStoryFromHash() {
   const code = new URLSearchParams(window.location.search).get('story');
   if (!code) return;
-  window.location.replace(`histoire/?story=${code}`);
+  window.location.replace(`histoire/${encodeURIComponent(code)}/`);
 }
 
 // ─── MAP ──────────────────────────────────────────────────────────────────────
@@ -572,7 +572,7 @@ function showCountryRoutes(map, storiesForCode) {
       .bindTooltip(ticketHtml, { sticky: true, className: 'rs-route-ticket', direction: 'top', offset: [0, -6] })
       .on('mouseover', () => { highlight = L.polyline(coords, { color: '#1e2f39', weight: 5, opacity: 1 }).addTo(_routeOverlays); })
       .on('mouseout',  () => { if (highlight) { highlight.remove(); highlight = null; } })
-      .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/?story=${slug}`; })
+      .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/${encodeURIComponent(slug)}/`; })
       .addTo(_routeOverlays);
 
     // Intermediate stop markers (train changes)
@@ -582,7 +582,7 @@ function showCountryRoutes(map, storiesForCode) {
       if (seenMarkers.has(mk)) return;
       seenMarkers.add(mk);
       L.circleMarker(c, { radius: 4, fillColor: '#fff', color: '#2f4858', weight: 2, fillOpacity: 1 })
-        .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/?story=${slug}`; })
+        .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/${encodeURIComponent(slug)}/`; })
         .addTo(_routeOverlays);
     });
 
@@ -592,7 +592,7 @@ function showCountryRoutes(map, storiesForCode) {
       if (seenMarkers.has(mk)) return;
       seenMarkers.add(mk);
       L.circleMarker(c, { radius: 5, fillColor: '#2f4858', color: '#fff', weight: 2, fillOpacity: 1 })
-        .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/?story=${slug}`; })
+        .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/${encodeURIComponent(slug)}/`; })
         .addTo(_routeOverlays);
     });
   });
@@ -779,7 +779,7 @@ if (_storyModalEl) {
     const listItem = e.target.closest('.sp-story-list-item');
     if (listItem && !e.target.closest('[data-action]') && !e.target.closest('a[href]')) {
       const storyCode = listItem.dataset.storyCode;
-      window.location.href = `histoire/?story=${storyCode}`;
+      window.location.href = `histoire/${encodeURIComponent(storyCode)}/`;
       return;
     }
     // Niveau 2 → Niveau 1 : bouton retour (kept for renderStory context)
@@ -1038,7 +1038,7 @@ function renderRecitsSection() {
 
   list.querySelectorAll('.rs-open-story').forEach(btn => {
     btn.addEventListener('click', () => {
-      window.location.href = `histoire/?story=${btn.dataset.storyCode}`;
+      window.location.href = `histoire/${encodeURIComponent(btn.dataset.storyCode)}/`;
     });
   });
 }
@@ -1090,7 +1090,15 @@ async function fetchUnsplashPhoto(query) {
 }
 
 async function initStoryPage() {
-  const code = new URLSearchParams(window.location.search).get('story');
+  // Pages statiques (histoire/<code>/) : code fourni par la page.
+  // Ancienne URL histoire/?story=<code> : redirige vers la page statique,
+  // sauf si on vient de 404.html (?nr=1), la page n'étant pas encore générée.
+  const params = new URLSearchParams(window.location.search);
+  const code = window.RS_STORY_CODE || params.get('story');
+  if (!window.RS_STORY_CODE && code && !params.has('nr') && /^[a-z0-9-]+$/i.test(code)) {
+    window.location.replace(`${encodeURIComponent(code)}/${window.location.hash}`);
+    return;
+  }
   const contentEl = document.getElementById('sp-story-content');
   const titleEl   = document.getElementById('sp-story-title');
   if (!code || !contentEl) return;

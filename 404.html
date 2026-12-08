@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page introuvable | Rail Stories</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <script>
+    // Récit publié mais page statique pas encore générée :
+    // /histoire/<code>/ → /histoire/?story=<code>&nr=1 (rendu par JavaScript)
+    (function () {
+      var m = location.pathname.match(/^\/(en\/)?histoire\/([a-z0-9-]+)\/?$/i);
+      if (m) location.replace('/' + (m[1] || '') + 'histoire/?story=' + m[2] + '&nr=1' + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           background: #1c2d52; color: #f4f7fa; font-family: Inter, system-ui, -apple-system, sans-serif; text-align: center; padding: 2rem; }
+    img { width: 220px; margin-bottom: 2rem; }
+    h1 { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; margin: 0 0 .5rem; }
+    p { opacity: .75; margin: 0 0 2rem; }
+    a { background: #e9c46a; color: #0f1a30; text-decoration: none; font-weight: 700; padding: .7rem 1.5rem; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <img src="/logo-hero.png" alt="Rail Stories" />
+  <h1>Ce train n'existe pas (ou plus)</h1>
+  <p>La page que tu cherches est introuvable.</p>
+  <a href="/">Retour à l'accueil</a>
+</body>
+</html>
