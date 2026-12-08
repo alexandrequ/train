@@ -55,5 +55,18 @@
       39.668
     ]
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "Kenya",
+    "route": "Nairobi → Mombasa",
+    "narrative": "<p>By train from Kenya's capital to the Indian Ocean!</p><p>We set off early in the morning from Nairobi, bound for Mombasa. The train was comfortable and rather slow, so we could enjoy the landscapes. We even spotted elephants along the tracks!</p>",
+    "highlights": [
+      "Highlights in Diani (1 hour by car from Mombasa):",
+      "- A dive trip with Diving the Crab",
+      "- Eating fish on the beach",
+      "- African Pool in Tiwi (watch out for theft!)",
+      "- Ali Barbour's Cave"
+    ],
+    "booking": "Directly at the station"
+  }
 }

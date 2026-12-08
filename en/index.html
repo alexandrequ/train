@@ -298,13 +298,18 @@
     <!-- ═══ THE TRAVEL MAP ════════════════════════════════════════════════════════ -->
     <section id="travel-map" class="rs-map-section">
       <div class="container-xl pt-5 pb-3">
-        <div class="mb-4">
-          <span class="badge rounded-pill rs-badge-kicker mb-2">
+        <div class="rs-bp-hero mb-4">
+          <span class="badge rounded-pill rs-badge-kicker rs-badge-kicker-light mb-2">
             <i class="bi bi-globe-europe-africa me-1"></i>Community
           </span>
-          <h2 class="rs-heading">The Travel Map</h2>
-          <p class="text-muted" style="max-width:600px">
-            This map is interactive and collaborative — just click on any country to discover train travel stories and tips from there.
+          <h2 class="rs-heading mb-3">The Travel <span class="rs-bp-highlight">Map</span></h2>
+          <p class="rs-bp-lead">Every coloured country hides a rail story.</p>
+          <p class="text-muted mb-2">
+            Click on the countries you're curious about to discover train travel stories and local tips.
+          </p>
+          <p class="text-muted small mb-0">
+            <i class="bi bi-chat-heart me-1" style="color:var(--rs-royal)"></i>This map is collaborative: got a journey to tell?
+            <a href="#share">Share your story</a>.
           </p>
         </div>
       </div>
@@ -341,22 +346,52 @@
       <div class="container-xl">
 
         <!-- Section header -->
-        <div class="mb-5" style="max-width:640px">
+        <div class="rs-bp-hero mb-4">
           <span class="badge rounded-pill rs-badge-kicker rs-badge-kicker-light mb-2">
             <i class="bi bi-ticket-perforated me-1"></i>Resources
           </span>
-          <h2 class="rs-heading">The Tips Wagon</h2>
-          <p class="text-muted">
+          <h2 class="rs-heading mb-3">The <span class="rs-bp-highlight">Tips</span> Wagon</h2>
+          <p class="rs-bp-lead">Travelling by train without breaking the bank is possible.</p>
+          <p class="text-muted mb-2">
             Welcome to the Tips Wagon! Because the price of a ticket can sometimes make us hesitate (yes, we've all chosen the neon-green bus to save a few euros), you'll find here the best tips and resources for travelling by train on a budget.
           </p>
-          <p class="text-muted fst-italic small mb-0">
-            <i class="bi bi-info-circle me-1"></i>This page is collaborative too! If you have tips to share, feel free to
-            <a href="#contact">send me a message</a>.
+          <p class="text-muted small mb-0">
+            <i class="bi bi-chat-heart me-1" style="color:var(--rs-royal)"></i>This wagon is collaborative: got a tip to share?
+            <a href="#contact">Send it to me</a>.
           </p>
         </div>
 
+        <!-- Quick-access cars -->
+        <nav class="rs-bp-train mb-5" aria-label="Tips Wagon contents">
+          <a href="#bp-promos" class="rs-bp-ticket">
+            <i class="bi bi-lightning-charge-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Cheap tickets</span>
+            <span class="rs-bp-teaser">Eurostar Snap, OUIGOSWAP, last minute…</span>
+          </a>
+          <a href="#bp-interrail" class="rs-bp-ticket">
+            <i class="bi bi-globe-europe-africa rs-bp-icon"></i>
+            <span class="rs-bp-title">The Interrail pass</span>
+            <span class="rs-bp-teaser">Not just for young people, and full of tricks.</span>
+          </a>
+          <a href="#bp-pays" class="rs-bp-ticket">
+            <i class="bi bi-flag-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">National passes</span>
+            <span class="rs-bp-teaser">BritRail, Swiss Pass, Trenitalia: compared.</span>
+          </a>
+          <a href="#bp-nuit" class="rs-bp-ticket rs-bp-ticket-night">
+            <i class="bi bi-moon-stars-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Night trains</span>
+            <span class="rs-bp-teaser">Sleep on board, save on the hotel.</span>
+          </a>
+          <a href="#bp-planifier" class="rs-bp-ticket">
+            <i class="bi bi-signpost-split-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Plan your trip</span>
+            <span class="rs-bp-teaser">Seat61, Chronotrains &amp; co.</span>
+          </a>
+        </nav>
+
         <!-- ── Discounted Tickets & Deals ─────────────────────────────────── -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-promos" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Deals</span>
@@ -403,7 +438,7 @@
         </div>
 
         <!-- Interrail -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-interrail" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Europe</span>
@@ -461,7 +496,7 @@
         </div>
 
         <!-- National passes -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-pays" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">By country</span>
@@ -488,7 +523,7 @@
         </div>
 
         <!-- ── Night Trains — dark card ───────────────────────────────────── -->
-        <div class="card rs-bento-featured rounded-4 mb-4 p-0">
+        <div id="bp-nuit" class="card rs-bento-featured rounded-4 mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-kicker">Night on the Rails</span>
@@ -536,7 +571,7 @@
         </div>
 
         <!-- ── Planning Your Itinerary ─────────────────────────────────────── -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-planifier" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Planning</span>
@@ -887,6 +922,9 @@
         bonsPlans:     'Tips',
         interrailNote: 'Covered by the Interrail pass — valid in 33 European countries',
         readStory:     'Read the story',
+        noStories:     'No stories yet.',
+        notFound:      'Story not found.',
+        photo:         'Photo',
       };
     </script>
     <script src="../script.js"></script>

@@ -52,5 +52,21 @@
       1.454
     ]
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "France",
+    "route": "Paris → Toulouse",
+    "narrative": "<p>By night train to the Pink City.</p><p>I've made this trip twice. Once in winter, and once in spring (around the end of May). Both times I had an Interrail pass, so booking a berth in a women-only compartment only cost me 25 EUR (plus one Interrail travel day, so 53 EUR since I had the youth fare). When booking, I always make sure to tick my preference for the top berth (purely personal opinion) because I find it less claustrophobic and it's easier to get to your things.</p><p>The night train leaves from Paris Austerlitz station (easy to reach from Paris Gare du Nord for those travelling from Brussels). On board the Intercités de nuit (operated by SNCF), you get a little travel kit with an eye mask, earplugs, a wipe, tissues and chewable toothpaste (plus a small bottle of water to get you through the night). The night train arrives in Toulouse super early (6:30 am) and the area around the station can be a bit sketchy.</p><p>Toulouse, also known as the Pink City because of the colour of its bricks, is a pleasant city (especially when you get around on the city bikes) that holds the title of European capital of aeronautics and space. If those topics interest you, you won't be disappointed by the museums on offer. I visited Aeroscopia. It was nice, but not a personal favourite. There's also the Cité de l'Espace, which I didn't visit. Of course there's a wider cultural offer than just those themes, and plenty of green spaces!</p><p>One of the city's big pluses, I think, is its location. First, it's just one night train away from Paris, but above all, it's not far from the Pyrenees. A little tip to see them: just go up to the roof of the Indigo car park, above the Carmes covered market, and on a clear day the Pyrenees mountain range is visible. Otherwise, you can also hop on the TELEO urban cable car and hope to see the surrounding mountains.</p><p>What I also liked is that in about 2h30 by train, you can easily reach Mérens-les-Vals, the starting point for some beautiful hikes (including one that leads to hot springs).</p>",
+    "highlights": [
+      "The Couvent des Jacobins",
+      "Les Abattoirs for interesting exhibitions",
+      "The grand interior of the Town Hall (free entry)",
+      "The Pierre-Baudis Japanese garden",
+      "The Jardin des Plantes",
+      "Cyprien bakery",
+      "Relaxing on the banks of the Garonne",
+      "Ras la tasse for a good coffee",
+      "For pastis: Chez Tonton is a must (please drink responsibly)"
+    ]
+  }
 }

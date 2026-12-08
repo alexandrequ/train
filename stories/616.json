@@ -81,5 +81,22 @@
       52.525,
       13.369
     ]
-  ]
+  ],
+  "en": {
+    "name": "Poland",
+    "route": "Brussels → Cologne → Berlin → Warsaw",
+    "narrative": "<p>I set off early from Brussels (6:20 am) to avoid Deutsche Bahn delays (the German railway company, known for being far from punctual). After a quick change of train in Cologne, I arrive in Berlin just in time for lunch, which I have at the station.</p><p>Ostbahnhof station is only a few metres from the East Side Gallery (remains of the Berlin Wall), so I use my 45-minute wait to go for a walk there. After that, I'm only one train (5 hours) away from my final destination. A little bonus on Polish trains: free water — still or sparkling, your choice!</p><p>In Warsaw, I arrive at the station right next to the Palace of Culture and Science (a communist-style building, also known as Stalin's controversial gift), and head to my capsule hotel for the weekend!</p>",
+    "highlights": [
+      "The Warsaw Uprising Museum — a must, allow ~2h",
+      "The Old Town (Stare Miasto) — rebuilt after the Second World War, with its castles",
+      "Holy Cross Church — Chopin's heart is sealed in a pillar",
+      "Praga, the old working-class district — from Ząbkowska down to the river",
+      "The Monument to the Ghetto Heroes, corner of Anielewicza and Zamenhofa streets",
+      "Bar Ząbkowski (Praga) — a communist-era \"milk bar\": żurek, borscht and pierogi at rock-bottom prices",
+      "Fabryka Norblina — a food court in a restored former factory",
+      "Cukiernia Pawłowicz — the best pączki (filled doughnuts) in town",
+      "E. Wedel — homemade hot chocolate, a Warsaw institution",
+      "30th floor of the Palace of Culture and Science — breathtaking view over the city"
+    ]
+  }
 }

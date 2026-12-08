@@ -57,5 +57,16 @@
       41.979,
       2.821
     ]
-  ]
+  ],
+  "en": {
+    "name": "Spain",
+    "route": "Brussels → Girona",
+    "narrative": "<p>Off to Spain by train!</p><p>It's summer, the middle of July (hence the price...). I find out I have holidays and can go and join my family for a short week near Girona.</p><p>And off I go on a train, watching all the landscapes through the window (I recommend them!)</p>",
+    "highlights": [
+      "Girona's old town",
+      "The coast",
+      "Barcelona (1h by train)",
+      "The Dalí museum in Figueres (also reachable by train)"
+    ]
+  }
 }

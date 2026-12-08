@@ -21,5 +21,23 @@
   ],
   "photos": [
     "stories/img/250/1790285237343.jpg"
-  ]
+  ],
+  "en": {
+    "name": "France",
+    "route": "Brussels → Lyon",
+    "narrative": "<p>I love coming to Lyon.</p><p>It's a city where you instantly feel at home. I've been there several times, always by train in fact: hard to beat a journey of only 3h56!</p><p>There's always a bit of a holiday feel: sunshine, a change of scenery and a pleasant atmosphere, all a stone's throw from Brussels.</p><p>I can't wait to go back!</p>",
+    "highlights": [
+      "Strolling around the Croix-Rousse market on Saturday morning.",
+      "Relaxing on the riverbanks when the weather is nice.",
+      "Going up to Fourvière for the view over the whole city.",
+      "Walking down the Croix-Rousse hill.",
+      "A walk in the Parc de la Tête d'Or.",
+      "Having a drink on a barge by the water.",
+      "Watching the sunset at the Opéra bar (arrive before opening to get a good spot).",
+      "For a drink, I really like the Broc Bar, near the Hôtel de Ville, and the Barabaar, in Croix-Rousse. Croix-Rousse in general, really :)",
+      "To eat: Café des Fédérations for a real Lyon bouchon (great setting), Le Desjeuneur for a cheap brunch (better not to arrive after 9:45 am — big queue otherwise), Chères Cousines (bagels), ideally to take away and eat on the riverbanks, Perko Café for its sunny terrace, Le Bouillon for an easy, cheap meal (Croix-Rousse), Les Délices du Liban (Croix-Rousse).",
+      "Go to the Chez Romane bakery (Croix-Rousse, excellent), grab some good croissants and head to the café at the Gros Caillou for a great start to the day.",
+      "And above all, don't forget to go to Terre Adélice for an ice cream (they have tons and tons of flavours)!"
+    ]
+  }
 }

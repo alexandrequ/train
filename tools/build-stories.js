@@ -54,8 +54,11 @@ function lastmod(file) {
   return new Date().toISOString().slice(0, 10);
 }
 
-function buildPage(lang, code, data) {
+function buildPage(lang, code, src) {
   const L = LANGS[lang];
+  // Version anglaise : champs de `en` prioritaires sur /en/
+  const translated = lang === 'en' && src.en && typeof src.en === 'object';
+  const data = translated ? { ...src, ...src.en } : src;
   let html = read(L.template);
 
   const title = routeTitle(data);
@@ -86,7 +89,7 @@ function buildPage(lang, code, data) {
     headline: title,
     description: desc,
     image: [image],
-    inLanguage: 'fr',
+    inLanguage: translated ? 'en' : 'fr',
     url,
     mainEntityOfPage: url,
     dateModified: lastmod(`stories/${code}.json`),

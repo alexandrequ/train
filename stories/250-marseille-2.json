@@ -16,5 +16,17 @@
   ],
   "photos": [
     "stories/img/250/1790280180205.jpg"
-  ]
+  ],
+  "en": {
+    "name": "France",
+    "route": "Brussels → Marseille",
+    "narrative": "<p>5h30 to be in Marseille on a direct TGV, that's the dream, right?? let's goooo</p>",
+    "highlights": [
+      "To chill: Port de Malmousque, Anse de Maldormé",
+      "Tested and 100% approved: Chez Gilda >>>",
+      "Bar: Au Petit Nice",
+      "Restaurants: Pizzeria La Bonne Mère, Sur le Pouce (couscouuuus), La Cantinetta, Zesti (Greek)",
+      "Café/lunch: Pollux, Pétrin Couchette, Chez Lucas"
+    ]
+  }
 }

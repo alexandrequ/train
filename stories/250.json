@@ -41,5 +41,13 @@
       4.859
     ]
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "France",
+    "route": "Brussels → Grenoble",
+    "narrative": "<p>A weekend in the mountains, 5 hours from Brussels!</p><p>I left on Friday and came back on Sunday.</p><p>Quick and easy to join friends for a weekend!</p>",
+    "highlights": [
+      "Going hiking in the Belledonne massif, to the Refuge des 7 Laux."
+    ]
+  }
 }

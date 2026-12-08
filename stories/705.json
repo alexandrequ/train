@@ -45,15 +45,15 @@
     ],
     [
       47.416,
-      13.220
+      13.22
     ],
     [
       47.323,
       13.151
     ],
     [
-      46.800,
-      13.460
+      46.8,
+      13.46
     ],
     [
       46.612,
@@ -81,5 +81,15 @@
       48.139,
       11.578
     ]
-  ]
+  ],
+  "en": {
+    "name": "Slovenia",
+    "route": "Brussels → Cologne → Munich → Ljubljana",
+    "narrative": "<p>The schedule was a bit packed (and a bit ambitious), as we had to make several connections before reaching Slovenia. After a few mishaps in Cologne, where we arrived at the wrong station, we finally boarded the right train to Munich.</p><p>Then came one magnificent landscape after another, and we arrived in Ljubljana in the early evening, under a gorgeous sunset!</p><p>Mixed feelings about the timetable provided by Trainline, which wasn't very clear and, above all, no longer up to date at departure time... but the journey was really great! Trainline's customer service is also quite responsive.</p>",
+    "highlights": [
+      "Ljubljana is a really lovely city for strolling along the water or around town.",
+      "I also recommend visiting the castle, it's worth it! The rest of Slovenia is also really beautiful and unspoilt, as is the Croatian coast (Rovinj, Plitvice Lakes, ...)",
+      "The rest of Slovenia is also really beautiful and unspoilt, as is the Croatian coast (Rovinj, Plitvice Lakes, ...)"
+    ]
+  }
 }

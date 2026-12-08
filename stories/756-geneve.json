@@ -4,15 +4,42 @@
   "author": "Léa",
   "route": "Bruxelles → Paris → Genève",
   "routePoints": [
-    [50.8503, 4.3517],
-    [50.6290, 3.0570],
-    [48.8440, 2.3740],
-    [47.3220, 5.0430],
-    [46.3080, 4.8250],
-    [45.7600, 4.8320],
-    [46.2050, 5.2250],
-    [46.1070, 5.8250],
-    [46.2044, 6.1432]
+    [
+      50.8503,
+      4.3517
+    ],
+    [
+      50.629,
+      3.057
+    ],
+    [
+      48.844,
+      2.374
+    ],
+    [
+      47.322,
+      5.043
+    ],
+    [
+      46.308,
+      4.825
+    ],
+    [
+      45.76,
+      4.832
+    ],
+    [
+      46.205,
+      5.225
+    ],
+    [
+      46.107,
+      5.825
+    ],
+    [
+      46.2044,
+      6.1432
+    ]
   ],
   "duration": "6h30",
   "price": "~265 €",
@@ -21,5 +48,10 @@
   "photos": [
     "stories/img/756/1790286010249.jpg",
     "stories/img/756/1790286023426.jpg"
-  ]
+  ],
+  "en": {
+    "name": "Switzerland",
+    "route": "Brussels → Paris → Geneva",
+    "narrative": "<p>I travelled by train from Brussels to Geneva in May.</p><p>I first took a Ouigo between Brussels and Paris: the journey is longer than on a Eurostar high-speed train (about 3 hours), but it's much cheaper. In Paris, you have to change stations (from Paris Nord to Paris Gare de Lyon), then take an SNCF Lyria train to Geneva.</p><p>The Lyria seats are very comfortable and the Wi-Fi works well, which makes the journey particularly pleasant: the 3 hours fly by.</p><p>The journey also offers beautiful landscapes all along the way.</p><p>As you approach Geneva, the views become magnificent, with panoramas over the mountains.</p>"
+  }
 }

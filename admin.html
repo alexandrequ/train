@@ -1019,6 +1019,23 @@ function buildEditorHTML(p = {}) {
     <label class="form-label fw-semibold mb-1" style="font-size:0.76rem">Texte <span style="font-weight:400;color:#bbb">(ligne vide = nouveau §)</span></label>
     <textarea class="form-control form-control-sm auto-grow" id="ed-narrative" rows="6">${p.narrative || ''}</textarea>
   </div>
+  <div class="section-sep">English version <span class="text-muted ms-1" style="font-weight:400;text-transform:none">(affichée sur /en/)</span></div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold mb-1" style="font-size:0.76rem">Route (EN)</label>
+    <input type="text" class="form-control form-control-sm" id="ed-en-route" value="${p.en?.route || ''}" placeholder="Brussels → Milan">
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold mb-1" style="font-size:0.76rem">Avertissement (EN)</label>
+    <input type="text" class="form-control form-control-sm" id="ed-en-warning" value="${p.en?.warning || ''}">
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold mb-1" style="font-size:0.76rem">Récit (EN)</label>
+    <textarea class="form-control form-control-sm auto-grow" id="ed-en-narrative" rows="6">${p.en?.narrative || ''}</textarea>
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold mb-1" style="font-size:0.76rem">Coups de cœur (EN) — un par ligne</label>
+    <textarea class="form-control form-control-sm auto-grow" id="ed-en-highlights" rows="3">${(p.en?.highlights || []).join('\n')}</textarea>
+  </div>
   <div class="section-sep">
     Photos
     <button type="button" class="btn btn-xs btn-outline-primary ms-auto py-0 px-2" id="btn-add-photo">+ Ajouter</button>
@@ -1228,6 +1245,17 @@ function buildStoryEntry() {
   if (narrative) entry.narrative = narrative;
   if (highlights.length) entry.highlights = highlights;
   if (photos.length) entry.photos = photos;
+
+  const en = {};
+  const enRoute = document.getElementById('ed-en-route')?.value.trim();
+  const enWarning = document.getElementById('ed-en-warning')?.value.trim();
+  const enNarrative = narrativeToHtml(document.getElementById('ed-en-narrative')?.value || '');
+  const enHighlights = (document.getElementById('ed-en-highlights')?.value || '').split('\n').map(t => t.trim()).filter(Boolean);
+  if (enRoute) en.route = enRoute;
+  if (enWarning) en.warning = enWarning;
+  if (enNarrative) en.narrative = enNarrative;
+  if (enHighlights.length) en.highlights = enHighlights;
+  if (Object.keys(en).length) entry.en = en;
   return { countryId, slug: existingSlug, entry };
 }
 
@@ -1269,6 +1297,11 @@ document.getElementById('btn-publish').addEventListener('click', async () => {
     const { stories, indexSha, indexCodes } = await ghGetStories();
     const slug = resolveTargetSlug(countryId, existingSlug, entry, stories);
     const isNew = !stories[slug];
+    if (!isNew) {
+      // Conserve les champs que le formulaire ne gère pas (routePoints, heroPhoto, stops…)
+      const FORM_KEYS = ['name','warning','author','route','duration','price','booking','narrative','highlights','photos','en'];
+      for (const [k, v] of Object.entries(stories[slug] || {})) if (!FORM_KEYS.includes(k) && !(k in entry)) entry[k] = v;
+    }
     await ghPutStory(slug, entry, isNew, indexSha, indexCodes);
     document.getElementById('gh-dot').className = 'rs-dot ok';
     setMsg('✓ Publié sur GitHub !', 'success');
@@ -1365,7 +1398,8 @@ window.editTrip = function(countryId) {
     depCode, arrCode, stopovers,
     duration: data.duration || '', price: data.price || '', booking: data.booking || '',
     warning: data.warning || '', narrative: htmlToNarrative(data.narrative || ''),
-    highlights: data.highlights || [], photos: data.photos || [] });
+    highlights: data.highlights || [], photos: data.photos || [],
+    en: data.en ? { ...data.en, narrative: htmlToNarrative(data.en.narrative || '') } : undefined });
 };
 
 window.deleteTrip = async function(countryId) {
@@ -1533,15 +1567,25 @@ function buildBpTipBlock(idx, t = {}) {
     <button class="remove-city" onclick="this.closest('.bp-tip-block').remove()"><i class="bi bi-x-lg"></i></button>
     <div class="mb-2">
       <label class="form-label fw-semibold mb-1" style="font-size:0.73rem">Titre</label>
-      <input type="text" class="form-control form-control-sm bp-label" value="${(t.label || '').replace(/"/g,'&quot;')}" placeholder="Ex: BahnCard">
+      <input type="text" class="form-control form-control-sm bp-label" value="${esc(t.label)}" placeholder="Ex: BahnCard">
     </div>
     <div class="mb-2">
       <label class="form-label fw-semibold mb-1" style="font-size:0.73rem">Description</label>
-      <textarea class="form-control form-control-sm bp-desc" rows="2" placeholder="Courte description…">${t.desc || ''}</textarea>
+      <textarea class="form-control form-control-sm bp-desc" rows="2" placeholder="Courte description…">${esc(t.desc)}</textarea>
     </div>
-    <div>
+    <div class="mb-2">
       <label class="form-label fw-semibold mb-1" style="font-size:0.73rem">URL</label>
-      <input type="url" class="form-control form-control-sm bp-url" value="${(t.url || '').replace(/"/g,'&quot;')}" placeholder="https://…">
+      <input type="url" class="form-control form-control-sm bp-url" value="${esc(t.url)}" placeholder="https://…">
+    </div>
+    <div class="row g-2">
+      <div class="col-md-5">
+        <label class="form-label fw-semibold mb-1" style="font-size:0.73rem">Titre (EN)</label>
+        <input type="text" class="form-control form-control-sm bp-label-en" value="${esc(t.en?.label)}">
+      </div>
+      <div class="col-md-7">
+        <label class="form-label fw-semibold mb-1" style="font-size:0.73rem">Description (EN)</label>
+        <textarea class="form-control form-control-sm bp-desc-en" rows="2">${esc(t.en?.desc)}</textarea>
+      </div>
     </div>
   </div>`;
 }
@@ -1559,11 +1603,20 @@ document.getElementById('btn-bp-publish').addEventListener('click', async () => 
   const code = currentBpCode || document.getElementById('bp-country-sel')?.value;
   if (!code) { setBpMsg('Sélectionne un pays', 'danger'); return; }
 
-  const tips = [...document.querySelectorAll('.bp-tip-block')].map(block => ({
-    label: block.querySelector('.bp-label')?.value.trim() || '',
-    desc:  block.querySelector('.bp-desc')?.value.trim() || '',
-    url:   block.querySelector('.bp-url')?.value.trim() || '',
-  })).filter(t => t.label);
+  const tips = [...document.querySelectorAll('.bp-tip-block')].map(block => {
+    const t = {
+      label: block.querySelector('.bp-label')?.value.trim() || '',
+      desc:  block.querySelector('.bp-desc')?.value.trim() || '',
+      url:   block.querySelector('.bp-url')?.value.trim() || '',
+    };
+    const en = {};
+    const enLabel = block.querySelector('.bp-label-en')?.value.trim();
+    const enDesc  = block.querySelector('.bp-desc-en')?.value.trim();
+    if (enLabel) en.label = enLabel;
+    if (enDesc)  en.desc  = enDesc;
+    if (Object.keys(en).length) t.en = en;
+    return t;
+  }).filter(t => t.label);
 
   const btn = document.getElementById('btn-bp-publish');
   btn.disabled = true;

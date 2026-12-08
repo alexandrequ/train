@@ -52,5 +52,22 @@
       7.677
     ]
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "Italy",
+    "route": "Paris → Turin",
+    "narrative": "<p>Discovering Italy's former capital.</p><p>(For Belgians reading this story, there's the extra Brussels – Paris leg, by bus, Ouigo or Eurostar depending on your budget and time.)</p><p>I've taken this line several times (in both directions) and 37 EUR is the best price I've had, thanks to SNCF's Avantage Jeune card. The journey goes by really quickly, there's Wi-Fi on board to work or have fun (thank you, Inoui trains), and the line continues to Milan, but I always get off before.</p><p>I find Turin a city full of surprises that is too quickly overlooked! It's a city with a strong industrial past that you can feel, and that's part of its charm (like the Pista 500 and Parco Dora). Architecturally it's quite interesting, and for Art Nouveau fans there are \"Liberty\" routes available at the tourist office. There are also plenty of green spaces like Parco del Valentino or Parco della Rimembranza, and the city is surrounded by the Alps. The view from Monte dei Cappuccini is my favourite for seeing the mountains rise in the background.</p><p>Culture-wise, the offer is crazy! The Royal Palace of Venaria and the Egyptian Museum of Turin are, in my opinion, two must-sees. And of course there are lots of other experiences worth a detour, like the rack railway, Superga, the view from the top of the Mole Antonelliana and the cinema museum, to name a few (I'll try to sum it all up in the highlights section).</p><p>In short, you get it: I love Turin and it's an ideal city for a city trip!</p><p>By the way, it seems the medieval quarter reopens this summer (2026)... All the more reason to book your train ticket!</p>",
+    "highlights": [
+      "Watching the sunset from Monte dei Cappuccini (and visiting the Italian Mountain Museum, if it's open)",
+      "A tour of the Liberty-era architecture — without missing the Galleria Subalpina",
+      "La Pista 500, a former Fiat test track turned open-air museum and gardens — breathtaking view over all of Turin and the mountains",
+      "The Egyptian Museum, a must",
+      "Going up to the top of the Mole Antonelliana (book well in advance!) and visiting the cinema museum",
+      "Tasting bicerin, Turin's signature drink (at Caffè Mulassano, for example)",
+      "Riding the Sassi–Superga tramway, a rack railway up to the Basilica of Superga",
+      "The Royal Palace of Venaria",
+      "The generously topped focaccias at Mollica (delicious!)",
+      "The Porta Palazzo market"
+    ]
+  }
 }

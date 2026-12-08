@@ -33,11 +33,17 @@
     ],
     [
       45.4642,
-      9.1900
+      9.19
     ],
     [
       37.0755,
       15.2866
     ]
-  ]
+  ],
+  "en": {
+    "name": "Italy",
+    "route": "Brussels → Strasbourg → Basel → Olten → Lugano → Milan → Syracuse",
+    "warning": "The price shown doesn't include the Interrail pass (4 days within 1 month), which costs just under 300 euros for an adult",
+    "narrative": "<p>From Brussels to Sicily, by night train!</p><p>We made this round trip as a family (with 3 children aged 11, 8 and 5) at the end of April 2025.</p><p>The Interrail pass was great value and we only had to pay for a few trains that required a seat reservation. For the night train, we had a 4-berth couchette compartment for our family. This Brussels–Syracuse journey only counted as 1 day on our Interrail pass, because we boarded the last train (in Milan) on the evening of the day we left Belgium.</p><p>The children really enjoyed the train, and so did we. You can play, read, eat in peace, watch the landscape...</p><p>For reference, here's our timetable: Brussels-Midi – Strasbourg: 7:17 --> 11:05 Strasbourg – Basel SBB: 11:21 --> 12:40 Basel SBB – Olten: 12:54 --> 13:25 Olten – Lugano: 13:30 --> 15:58 Lugano – Milano Centrale: 16:02 --> 17:17 Milano Centrale – Siracusa: 20:10 --> 15:48 Day +1 (night in a 4-berth couchette)</p><p>The slightly longer connection in Milan was perfect for stretching our legs and having dinner in a Milan park.</p><p>Highlights of the journey: - The beautiful Swiss Alps scenery - Vesuvius in the distance - The train that goes onto the ferry to cross the strait to Sicily</p><p>Once in Sicily, after exploring Syracuse on foot (and a few buses), we took the train to Catania, then after a trip around Etna, we took the train to Taormina, and after 2 weeks of travelling, we went home by train from Taormina.</p><p>There's so much to see, to visit, so many magnificent landscapes, that it really makes us want to go back.</p>"
+  }
 }

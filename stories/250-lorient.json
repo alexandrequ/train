@@ -3,15 +3,42 @@
   "author": "Lola",
   "route": "Bruxelles → Paris → Lorient",
   "routePoints": [
-    [50.8503, 4.3517],
-    [50.6290, 3.0570],
-    [49.0080, 2.5510],
-    [48.8440, 2.3740],
-    [48.0060, 0.1990],
-    [48.1030, -1.6720],
-    [47.6510, -2.0840],
-    [47.6580, -2.7600],
-    [47.7485, -3.3660]
+    [
+      50.8503,
+      4.3517
+    ],
+    [
+      50.629,
+      3.057
+    ],
+    [
+      49.008,
+      2.551
+    ],
+    [
+      48.844,
+      2.374
+    ],
+    [
+      48.006,
+      0.199
+    ],
+    [
+      48.103,
+      -1.672
+    ],
+    [
+      47.651,
+      -2.084
+    ],
+    [
+      47.658,
+      -2.76
+    ],
+    [
+      47.7485,
+      -3.366
+    ]
   ],
   "duration": "5h30",
   "price": "~70 €",
@@ -27,5 +54,18 @@
   ],
   "photos": [
     "stories/img/250/1790284281105.jpg"
-  ]
+  ],
+  "en": {
+    "name": "France",
+    "route": "Brussels → Paris → Lorient",
+    "narrative": "<p>Heading to Lorient!</p><p>What a joy to go back to Brittany. It was easy with a stop in Paris: you change stations and you're there. I could leave on Wednesday after work and arrived in Lorient at 11 pm. Efficient for the most beautiful region in France, I give you BRITTANY again and again!!!!</p><p>Go go go!</p><p>Just the sea, galettes, the good life>>></p>",
+    "highlights": [
+      "La Cité de la Voile",
+      "Quiberon",
+      "Belle-Île",
+      "Île d'Houat",
+      "The Gulf of Morbihan",
+      "Île de Groix"
+    ]
+  }
 }

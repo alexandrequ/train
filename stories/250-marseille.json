@@ -61,5 +61,22 @@
       5.38
     ]
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "France",
+    "route": "Lille → Marseille",
+    "narrative": "<p>Heading south to the sun!</p><p>With two friends, we took advantage of OUIGO's \"frozen prices\" deal to buy our tickets at 19 EUR per trip; the promotion only lasts 48 hours and covers trips within the next three months, so you have to be quick!</p><p>In less than five hours, we left the cold of the North for the sun of the South. We dropped our bags a stone's throw from the Old Port in the Panier district, and off we went to enjoy it!</p>",
+    "highlights": [
+      "La Friche la Belle de Mai (cultural hub)",
+      "The Old Port market (Sunday mornings)",
+      "Tasting navettes, a Provençal orange-blossom speciality, like at the Four des Navettes",
+      "The Mucem terrace",
+      "Going to a stand-up show at the Garage Comedy",
+      "Relaxing on a terrace at Cours Julien",
+      "Notre-Dame de la Garde for the sunset",
+      "Hiking in the Calanques — recommended route: Marseilleveyre to the Callelongue calanque",
+      "The little harbour of Vallon des Auffes",
+      "Le Panier"
+    ]
+  }
 }

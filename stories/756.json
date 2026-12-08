@@ -88,5 +88,16 @@
       46.948,
       7.448
     ]
-  ]
+  ],
+  "en": {
+    "name": "Switzerland",
+    "route": "Liège → Cologne → Basel → Bern → Lausanne",
+    "narrative": "<p>My last Interrail trip with the youth fare, so I took the opportunity to head down to Switzerland, where tickets are outrageously expensive without the pass.</p><p>As usual (who do I think I am?), I planned very short connection times once in Switzerland, because their trains are always very punctual. Well, surprisingly, not this time! Luckily I reach Renens VD station before midnight, which isn't bad having left Liège at 3 pm.</p><p>This long weekend on the shores of Lake Geneva (and the railway line) is full of walks, swims and good meals! It's still a bit early in the year to see the vines in leaf, but the terraces of the Lavaux vineyards (a UNESCO World Heritage site) remain impressive whatever the season.</p><p>The villages are connected by train, so it's very easy to do a long walk from point A to point B and come back by train. As for the price, a trip from Saint-Saphorin to Villette costs 3.90 Swiss francs (about 4.4 EUR) for a 10-minute ride.</p>",
+    "highlights": [
+      "Swimming in Lake Geneva",
+      "The Lavaux vineyards",
+      "Café du Raisin in Saint-Saphorin",
+      "The charming village of Cully"
+    ]
+  }
 }

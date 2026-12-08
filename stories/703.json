@@ -15,13 +15,22 @@
     "stories/img/703/1793380262020.jpg"
   ],
   "routePoints": [
-  [
-    48.1486,
-    17.1077
+    [
+      48.1486,
+      17.1077
+    ],
+    [
+      49.1136,
+      18.917
+    ]
   ],
-  [
-    49.1136,
-    18.9170
-  ]
-]
+  "en": {
+    "name": "Slovakia",
+    "route": "Bratislava → Vrútky",
+    "warning": "Make sure to reserve a seat when booking; it costs one euro more, but it's really worth it as trains can fill up quickly.",
+    "narrative": "<p>Discovering the mountains, less than 3 hours from Bratislava!</p><p>Just 2h25 by train from Bratislava, you're in the heart of Slovakia's mountains, in Vrútky to be precise. From there, several taxis can take you up into the heights.</p><p>I made this trip in autumn with friends, so there weren't many tourists, and we could enjoy the peace of the mountains!</p>",
+    "highlights": [
+      "The HZS via ferrata (the first in Slovakia)"
+    ]
+  }
 }

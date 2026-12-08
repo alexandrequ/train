@@ -9,5 +9,10 @@
   "narrative": "<p>C'est quand même incroyable le train : en 5h30, je me retrouve à Nîmes !</p><p>Billet de train pris en dernière minute et en plein août donc le prix était plus élevé que d'habitude...</p><p>Mais quel plaisir de rejoindre les copaines dans le Sud de la France en 5h30 avec un direct :)</p>",
   "photos": [
     "stories/img/250/1790283179239.jpg"
-  ]
+  ],
+  "en": {
+    "name": "France",
+    "route": "Brussels → Nîmes",
+    "narrative": "<p>Trains really are incredible: in 5h30, I'm in Nîmes!</p><p>Train ticket bought at the last minute and in the middle of August, so the price was higher than usual...</p><p>But what a joy to join my friends in the South of France in 5h30 on a direct train :)</p>"
+  }
 }

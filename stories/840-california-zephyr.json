@@ -136,5 +136,18 @@
     "Union Station à Denver — l'une des plus belles gares des États-Unis",
     "Pigtrain Coffee Co. — café de spécialité à Union Station, idéal avant l'embarquement"
   ],
-  "stops": []
+  "stops": [],
+  "en": {
+    "name": "United States",
+    "route": "Denver → San Francisco",
+    "narrative": "<p>This trip started for a simple reason: getting back to my office in San Francisco after a conference in New Mexico. From Denver, I took the California Zephyr, one of the great trains of the American West, heading for California. What was supposed to be a business trip quickly became a real crossing of the West.</p><hr class=\"sp-section-break\"><p>At Union Station, passengers board with bags, coffees, pillows, sometimes supplies for two days. You don't just settle in to go somewhere. You settle in to cross. Before boarding, a stop at <a href=\"https://www.denverunionstation.com/locations/pigtrain-coffee-co/\" target=\"_blank\" rel=\"noopener\">Pigtrain Coffee Co.</a> is a must, a café tucked right inside the station. Their morning burrito is delicious and perfect before catching the train.</p><p>The seats are huge, wide, reclining, with lots of legroom. American-style comfort: generous, practical, a bit over the top.</p><hr class=\"sp-section-break\"><p>The train leaves Denver slowly. The city fades behind the windows, then the Rockies gradually take over. The track climbs, turns, follows the valleys. In the observation car, conversations slowly quieten. Passengers watch rivers, cliffs, forests and isolated houses go by.</p><p>Crossing the mountains gives the journey its first great moment. The train sometimes runs very close to the water, disappears into tunnels, then comes out over immense valleys. Everything seems slower, vaster, quieter. The landscape never arrives all at once: it transforms over the hours.</p><hr class=\"sp-section-break\"><p>Further on, the mountains give way to drier, rockier land. The colours change: ochre, red, grey, beige. At some stops, you get off for a few minutes on the platform, just long enough to feel the air, look at the locomotive, stretch your legs, then get back on before the train leaves again.</p><hr class=\"sp-section-break\"><p>A night on the California Zephyr has something special about it. The carriage sways gently, the lights of small towns slide by in the dark, and the rhythm of the rails lulls you to sleep. Even stretched out in your seat, you feel the journey carrying on.</p><hr class=\"sp-section-break\"><p>In the morning, I woke up in the Nevada desert. Behind the window, vast dry plains, distant mountains and an orange light slowly rising on the horizon. The train moved through this immense silence, as if suspended between night and day. It's one of the strongest moments of the trip: opening your eyes and discovering that the rails have taken you to the heart of the desert.</p><hr class=\"sp-section-break\"><p>Then California gradually arrives through the Sierra Nevada. Pines, tunnels and slow curves little by little replace the desert. Then come Sacramento, the plains, the bridges, the water, and finally the bay.</p><p>At Emeryville, the California Zephyr stops. San Francisco is just across the water.</p><hr class=\"sp-section-break\"><p>This journey wasn't just a way to get to my office. It was a crossing of the West: the Rockies, the Nevada desert, the Sierra Nevada, then San Francisco Bay. A business trip turned into a real journey.</p>",
+    "highlights": [
+      "The observation car — 360° panorama over the Rockies",
+      "Crossing the Rockies from Denver: valleys, rivers and tunnels",
+      "Sunrise over the Nevada desert",
+      "The Sierra Nevada and its pine forests",
+      "Union Station in Denver — one of the most beautiful stations in the United States",
+      "Pigtrain Coffee Co. — specialty coffee at Union Station, ideal before boarding"
+    ]
+  }
 }

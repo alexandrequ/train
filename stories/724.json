@@ -86,5 +86,16 @@
       43.354,
       -1.771
     ]
-  ]
+  ],
+  "en": {
+    "name": "Spain",
+    "route": "Brussels → Lille → Bordeaux → Hendaye → Bilbao",
+    "narrative": "<p>The Spanish Basque Country by train.</p><p>The Basque Country has always fascinated me, with its strong cultural identity, its history and its unspoilt landscapes. So I spent a week on board the Euskotren trains. Three lines run through the Spanish Basque Country (including one that starts in Hendaye, in France). So it's quite easy to get there from France and Belgium. I went via Lille and Bordeaux (with a stop at La Toque Cuivrée for cannelés), but depending on the season, there's sometimes an SNCF Intercités night train running Paris–Hendaye.</p><p>Once in Hendaye, the Euskotren station is right opposite its French counterpart. To travel on their trains, you need to buy a Barik card (3 EUR) from the machines at the station, and top it up with the amount of your choice. Although their trains look a lot like metros, they have the advantage of being fast, frequent and really cheap. I topped up about 15 EUR for all my stops, which I did in this order: • Durango • Bilbao • Bermeo • Mundaka • San Sebastián</p>",
+    "highlights": [
+      "Bermeo and its colourful harbour",
+      "San Juan de Gaztelugatxe",
+      "Urkiola Natural Park",
+      "The Guggenheim Museum in Bilbao"
+    ]
+  }
 }

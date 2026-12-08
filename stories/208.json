@@ -86,5 +86,23 @@
       53.553,
       10.006
     ]
-  ]
+  ],
+  "en": {
+    "name": "Denmark",
+    "route": "Brussels → Cologne → Hamburg → Copenhagen",
+    "narrative": "<p>Heading to Denmark with Deutsche Bahn.</p><p>With an early departure from Brussels (6:23 am, to be precise), we bet on Deutsche Bahn's early-morning punctuality. Bet won: we arrived at our destination right on time.</p><p>As soon as you arrive in Copenhagen, you can feel the \"hygge\" culture (the Danish art of living) — little cafés with narrow terraces, warm lights in the streets and bike sharing; no doubt, we're in the right place!</p><p>Copenhagen is a really pleasant, liveable city. The only downside is the prices, as the cost of living there is very high. For a little more treat-yourself budget, a train links the city to its Swedish neighbour, Malmö, in just 20 minutes (there's a story about it, by the way, if you're interested).</p>",
+    "highlights": [
+      "The pretty, colourful harbour of Nyhavn (a must)",
+      "The Reffen food court with its deckchairs in summer, and Broens, more central",
+      "The changing of the guard at Amalienborg",
+      "Tasting a cardamom roll at Lille Bakery",
+      "CopenHill — an urban mountain/waste incinerator with the world's highest climbing wall (80m) and an artificial ski slope",
+      "The Lego store (you can customise your own Lego)",
+      "Visiting Freetown Christiania (which got a makeover in April 2024)",
+      "The Tivoli parade",
+      "Jernbanecafeen — THE bar for train lovers, right opposite the station, with railway decor and regular concerts",
+      "The Frederiksberg Have gardens and the zoo's elephants (free to see from the gardens)",
+      "The Kødbyen district — Tommi's Burger Joint and Prolog Coffee Bar"
+    ]
+  }
 }

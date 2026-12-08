@@ -19,6 +19,9 @@ const T = Object.assign({
   bonsPlans:  'Bons plans',
   interrailNote: 'Couvert par le pass Interrail — valable dans 33 pays européens',
   readStory:  'Lire le récit',
+  noStories:  'Aucun récit pour le moment.',
+  notFound:   'Récit introuvable.',
+  photo:      'Photo',
 }, typeof window.RS_I18N !== 'undefined' ? window.RS_I18N : {});
 
 // ─── FORMULAIRE NATIF (Je monte à bord / All Aboard) ─────────────────────────
@@ -100,7 +103,30 @@ window.addEventListener('scroll', () => {
 
 // ─── MAP DATA ─────────────────────────────────────────────────────────────────
 
-const COUNTRY_NAMES = {
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+
+const COUNTRY_NAMES_EN = {
+  '4':'Afghanistan','8':'Albania','12':'Algeria','24':'Angola','32':'Argentina',
+  '36':'Australia','40':'Austria','50':'Bangladesh','56':'Belgium','68':'Bolivia',
+  '70':'Bosnia and Herzegovina','76':'Brazil','100':'Bulgaria','116':'Cambodia',
+  '120':'Cameroon','124':'Canada','152':'Chile','156':'China','170':'Colombia',
+  '191':'Croatia','203':'Czechia','208':'Denmark','231':'Ethiopia','233':'Estonia',
+  '246':'Finland','250':'France','276':'Germany','300':'Greece',
+  '320':'Guatemala','340':'Honduras','348':'Hungary','356':'India',
+  '360':'Indonesia','364':'Iran','368':'Iraq','372':'Ireland','376':'Israel',
+  '380':'Italy','392':'Japan','400':'Jordan','404':'Kenya','410':'South Korea',
+  '422':'Lebanon','440':'Lithuania','442':'Luxembourg','458':'Malaysia',
+  '484':'Mexico','499':'Montenegro','504':'Morocco','524':'Nepal',
+  '528':'Netherlands','554':'New Zealand','566':'Nigeria','578':'Norway',
+  '586':'Pakistan','604':'Peru','608':'Philippines','616':'Poland',
+  '620':'Portugal','642':'Romania','643':'Russia','682':'Saudi Arabia',
+  '688':'Serbia','703':'Slovakia','705':'Slovenia','724':'Spain',
+  '752':'Sweden','756':'Switzerland','764':'Thailand','792':'Turkey',
+  '428':'Latvia','804':'Ukraine','807':'North Macedonia','826':'United Kingdom',
+  '840':'United States','858':'Uruguay','704':'Vietnam',
+};
+
+const COUNTRY_NAMES_FR = {
   '4':'Afghanistan','8':'Albanie','12':'Algérie','24':'Angola','32':'Argentine',
   '36':'Australie','40':'Autriche','50':'Bangladesh','56':'Belgique','68':'Bolivie',
   '70':'Bosnie-Herzégovine','76':'Brésil','100':'Bulgarie','116':'Cambodge',
@@ -120,6 +146,7 @@ const COUNTRY_NAMES = {
   '428':'Lettonie','804':'Ukraine','807':'Macédoine du Nord','826':'Royaume-Uni',
   '840':'États-Unis','858':'Uruguay','704':'Viêt Nam',
 };
+const COUNTRY_NAMES = LANG === 'en' ? COUNTRY_NAMES_EN : COUNTRY_NAMES_FR;
 
 // ─── NETTOYAGE DES DONNÉES (anti-XSS) ───────────────────────────────────────
 // Les récits viennent de contributions publiques : tout texte est neutralisé,
@@ -154,7 +181,21 @@ function sanitizeHTML(html) {
   })(tpl.content);
   return tpl.innerHTML;
 }
+// Version anglaise du contenu : un objet `en` dans chaque récit / bon plan
+// remplace les champs correspondants sur les pages /en/.
+function localize(v) {
+  if (Array.isArray(v)) return v.map(localize);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const k in v) if (k !== 'en') out[k] = localize(v[k]);
+    if (LANG === 'en' && v.en && typeof v.en === 'object') Object.assign(out, localize(v.en));
+    return out;
+  }
+  return v;
+}
+
 function cleanData(v, key) {
+  if (key === undefined) v = localize(v);
   if (typeof v === 'string') {
     if (key === 'narrative') return sanitizeHTML(v);
     return safeUrl(v).replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -994,7 +1035,7 @@ function renderRecitsSection() {
   );
 
   if (!entries.length) {
-    list.innerHTML = '<p class="text-muted">Aucun récit pour le moment.</p>';
+    list.innerHTML = `<p class="text-muted">${T.noStories}</p>`;
     return;
   }
 
@@ -1074,7 +1115,7 @@ async function applyStoryHero(heroEl, photoSrc, unsplashPhoto) {
   if (credit) {
     const pUrl  = `${unsplashPhoto.user.links.html}?utm_source=railstories&utm_medium=referral`;
     const uUrl  = 'https://unsplash.com/?utm_source=railstories&utm_medium=referral';
-    credit.innerHTML = `Photo : <a href="${pUrl}" target="_blank" rel="noopener">${unsplashPhoto.user.name}</a> / <a href="${uUrl}" target="_blank" rel="noopener">Unsplash</a>`;
+    credit.innerHTML = `${T.photo} : <a href="${pUrl}" target="_blank" rel="noopener">${unsplashPhoto.user.name}</a> / <a href="${uUrl}" target="_blank" rel="noopener">Unsplash</a>`;
     credit.hidden = false;
   }
 }
@@ -1189,6 +1230,6 @@ async function initStoryPage() {
       }
     });
   } catch {
-    if (contentEl) contentEl.innerHTML = '<p class="text-muted py-5 text-center">Récit introuvable.</p>';
+    if (contentEl) contentEl.innerHTML = `<p class="text-muted py-5 text-center">${T.notFound}</p>`;
   }
 }

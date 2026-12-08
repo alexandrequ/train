@@ -45,5 +45,15 @@
       37.196,
       -8.317
     ]
-  ]
+  ],
+  "en": {
+    "name": "Portugal",
+    "route": "Lagos → Tunes → Lisbon",
+    "warning": "Travelling with bikes is free on Portuguese trains!",
+    "narrative": "<p>We took the train from Lagos to Lisbon at the end of our bike trip (the Rota Vicentina, from Lisbon to Sagres along the coast).</p><p>I was a bit worried that the 5-minute connection in Tunes wouldn't be enough, so we took the earlier train. In the end, we could have taken the train we'd originally planned, as it arrived just before the one leaving for Lisbon.</p><p>Travelling with bikes on Portuguese trains is free! You just need to mention it when booking, as there are dedicated bike spaces.</p><p>Portuguese trains are quite old, but that's all part of their charm 😍</p>",
+    "highlights": [
+      "A night ride on Lisbon's tram 28E",
+      "Faz Frio restaurant (Lisbon)"
+    ]
+  }
 }
