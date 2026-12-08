@@ -121,6 +121,67 @@ const COUNTRY_NAMES = {
   '840':'États-Unis','858':'Uruguay','704':'Viêt Nam',
 };
 
+// ─── NETTOYAGE DES DONNÉES (anti-XSS) ───────────────────────────────────────
+// Les récits viennent de contributions publiques : tout texte est neutralisé,
+// seul le champ `narrative` garde une liste blanche de balises de mise en forme.
+const SAFE_TAGS = new Set(['P','BR','HR','STRONG','EM','B','I','U','BLOCKQUOTE','UL','OL','LI','A','H3','H4']);
+function safeUrl(u) {
+  return /^\s*(javascript|data|vbscript):/i.test(u) ? '' : u;
+}
+function sanitizeHTML(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html; // contenu inerte : aucun script ni événement n'est exécuté
+  (function walk(node) {
+    [...node.childNodes].forEach(el => {
+      if (el.nodeType === Node.COMMENT_NODE) { el.remove(); return; }
+      if (el.nodeType !== Node.ELEMENT_NODE) return;
+      if (!SAFE_TAGS.has(el.tagName)) {
+        if (['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','TEMPLATE'].includes(el.tagName)) el.remove();
+        else { walk(el); el.replaceWith(...el.childNodes); }
+        return;
+      }
+      [...el.attributes].forEach(a => {
+        const keep = el.tagName === 'A' && ['href','target','rel'].includes(a.name);
+        if (!keep) el.removeAttribute(a.name);
+      });
+      if (el.tagName === 'A') {
+        const href = el.getAttribute('href') || '';
+        if (!/^(https?:|mailto:|#|\/)/i.test(href.trim())) el.removeAttribute('href');
+        el.setAttribute('rel', 'noopener');
+      }
+      walk(el);
+    });
+  })(tpl.content);
+  return tpl.innerHTML;
+}
+function cleanData(v, key) {
+  if (typeof v === 'string') {
+    if (key === 'narrative') return sanitizeHTML(v);
+    return safeUrl(v).replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  if (Array.isArray(v)) return v.map(x => cleanData(x, key));
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const k in v) out[k] = cleanData(v[k], k);
+    return out;
+  }
+  return v;
+}
+
+// ─── LIEN DE RÉSERVATION ─────────────────────────────────────────────────────
+// "https://…" → tel quel · "ouigo.com/fr" → https://ouigo.com/fr ·
+// "Trainline" (un seul mot) → https://www.trainline.com · texte libre → pas de lien.
+function bookingInfo(booking) {
+  const b = String(booking || '').trim();
+  if (!b) return null;
+  const label = b.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/$/, '');
+  let url = null;
+  if (/^https?:\/\//i.test(b)) url = b;
+  else if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(b)) url = 'https://' + b;
+  else if (/^[\w-]+$/.test(b)) url = `https://www.${b.toLowerCase()}.com`;
+  return { url, label };
+}
+
 // ─── BONS PLANS PAR PAYS ─────────────────────────────────────────────────────
 let BONS_PLANS = {};
 let _bonsPlansLoaded = false;
@@ -128,7 +189,7 @@ let _bonsPlansLoaded = false;
 fetch(BASE + 'bons-plans.json')
   .then(r => r.ok ? r.json() : {})
   .then(data => {
-    BONS_PLANS = data;
+    BONS_PLANS = cleanData(data);
     _bonsPlansLoaded = true;
     if (_mapPending && _storiesLoaded) initMap();
   })
@@ -399,7 +460,7 @@ if (!window.RS_STORY_PAGE) {
         fetch(BASE + `stories/${code}.json`).then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
-        }).then(data => [code, data])
+        }).then(data => [code, cleanData(data)])
       )
     ))
     .then(results => {
@@ -738,12 +799,9 @@ function buildTicketCard(data, storyCode, countryCode) {
   const from  = parts[0];
   const to    = parts[parts.length - 1];
   const via   = parts.length > 2 ? 'via ' + parts.slice(1, -1).join(' → ') : '';
-  const bookingUrl = data.booking
-    ? (data.booking.startsWith('http') ? data.booking : `https://www.${data.booking.toLowerCase().replace(/\s/g,'')}.com`)
-    : null;
-  const bookingLabel = data.booking
-    ? data.booking.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
-    : '';
+  const bk = bookingInfo(data.booking);
+  const bookingUrl = bk?.url || null;
+  const bookingLabel = bk?.label || '';
   const storyHomeCountry = String(data.countryCode || storyCode);
   const depCountry = data.route
     ? (CITY_TO_COUNTRY[data.route.split('→')[0].trim().toLowerCase()] || storyHomeCountry)
@@ -779,7 +837,8 @@ function buildTicketCard(data, storyCode, countryCode) {
     <div class="sp-ticket-stub">
       ${data.duration ? `<div class="sp-ticket-info"><i class="bi bi-clock"></i>${data.duration}</div>` : ''}
       ${data.price    ? `<div class="sp-ticket-info"><i class="bi bi-tag"></i>${data.price}</div>`     : ''}
-      ${bookingUrl    ? `<a href="${bookingUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="sp-ticket-book" style="pointer-events:auto"><i class="bi bi-box-arrow-up-right"></i>${bookingLabel}</a>` : ''}
+      ${bookingUrl    ? `<a href="${bookingUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="sp-ticket-book" style="pointer-events:auto"><i class="bi bi-box-arrow-up-right"></i>${bookingLabel}</a>`
+        : bookingLabel ? `<div class="sp-ticket-info"><i class="bi bi-ticket-perforated"></i>${bookingLabel}</div>` : ''}
     </div>
   </div>`;
 }
@@ -1037,12 +1096,13 @@ async function initStoryPage() {
   if (!code || !contentEl) return;
 
   try {
-    const [data, bonsPlans] = await Promise.all([
+    let [data, bonsPlans] = await Promise.all([
       fetch(BASE + `stories/${code}.json`).then(r => { if (!r.ok) throw new Error(); return r.json(); }),
       fetch(BASE + 'bons-plans.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]);
 
-    BONS_PLANS = bonsPlans;
+    BONS_PLANS = cleanData(bonsPlans);
+    data = cleanData(data);
     currentStoryData = data;
 
     const countryCode = String(data.countryCode || code.split('-')[0]);
@@ -1076,20 +1136,19 @@ async function initStoryPage() {
       const chips = [];
       if (data.duration) chips.push(`<span class="sp-stat"><i class="bi bi-clock"></i>${data.duration}</span>`);
       if (data.price)    chips.push(`<span class="sp-stat"><i class="bi bi-tag"></i>${data.price}</span>`);
-      if (data.booking) {
-        const bUrl   = data.booking.startsWith('http') ? data.booking : `https://www.${data.booking.toLowerCase().replace(/\s/g,'')}.com`;
-        const bLabel = data.booking.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-        chips.push(`<a href="${bUrl}" target="_blank" rel="noopener" class="sp-stat"><i class="bi bi-box-arrow-up-right"></i>${bLabel}</a>`);
-      }
+      const bk = bookingInfo(data.booking);
+      if (bk?.url) chips.push(`<a href="${bk.url}" target="_blank" rel="noopener" class="sp-stat"><i class="bi bi-box-arrow-up-right"></i>${bk.label}</a>`);
+      else if (bk) chips.push(`<span class="sp-stat"><i class="bi bi-ticket-perforated"></i>${bk.label}</span>`);
       statsEl.innerHTML = chips.join('');
     }
 
     // Sidebar: route map + key facts card
     const asideEl = document.getElementById('sp-story-aside');
     if (asideEl) {
-      const bUrl   = data.booking && data.booking.startsWith('http') ? data.booking : data.booking ? `https://www.${data.booking.toLowerCase().replace(/\s/g,'')}.com` : null;
-      const bLabel = bUrl ? bUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null;
-      const hasFacts = data.duration || data.price || bUrl;
+      const bk     = bookingInfo(data.booking);
+      const bUrl   = bk?.url || null;
+      const bLabel = bk?.label || null;
+      const hasFacts = data.duration || data.price || bLabel;
 
       asideEl.innerHTML = `
         ${data.route ? '<div id="sp-route-map" class="sp-route-map"></div>' : ''}
@@ -1097,7 +1156,8 @@ async function initStoryPage() {
           <div class="sp-aside-card">
             ${data.duration ? `<div class="sp-aside-stat"><i class="bi bi-clock"></i><span>${data.duration}</span></div>` : ''}
             ${data.price    ? `<div class="sp-aside-stat"><i class="bi bi-tag"></i><span>${data.price}</span></div>` : ''}
-            ${bUrl          ? `<a href="${bUrl}" target="_blank" rel="noopener" class="sp-aside-stat"><i class="bi bi-box-arrow-up-right"></i><span>${bLabel}</span></a>` : ''}
+            ${bUrl          ? `<a href="${bUrl}" target="_blank" rel="noopener" class="sp-aside-stat"><i class="bi bi-box-arrow-up-right"></i><span>${bLabel}</span></a>`
+              : bLabel      ? `<div class="sp-aside-stat"><i class="bi bi-ticket-perforated"></i><span>${bLabel}</span></div>` : ''}
           </div>` : ''}
         ${highlightsHtml(data)}
         ${renderBonsPlansSection(countryCode)}

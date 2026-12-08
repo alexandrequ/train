@@ -328,13 +328,18 @@
     <!-- ═══ CARTE DES VOYAGES ══════════════════════════════════════════════════════ -->
     <section id="carte" class="rs-map-section">
       <div class="container-xl pt-5 pb-3">
-        <div class="mb-4">
-          <span class="badge rounded-pill rs-badge-kicker mb-2">
+        <div class="rs-bp-hero mb-4">
+          <span class="badge rounded-pill rs-badge-kicker rs-badge-kicker-light mb-2">
             <i class="bi bi-globe-europe-africa me-1"></i>Communauté
           </span>
-          <h2 class="rs-heading">La carte des voyages</h2>
-          <p class="text-muted" style="max-width:600px">
-            Cette carte est interactive et collaborative ; il te suffit de cliquer sur les pays qui t'intéressent pour y voir les récits de voyages en train.
+          <h2 class="rs-heading mb-3">La carte des <span class="rs-bp-highlight">voyages</span></h2>
+          <p class="rs-bp-lead">Chaque pays coloré cache une histoire de rails.</p>
+          <p class="text-muted mb-2">
+            Clique sur les pays qui t'intéressent pour y découvrir les récits de voyage en train et les bons plans du coin.
+          </p>
+          <p class="text-muted small mb-0">
+            <i class="bi bi-chat-heart me-1" style="color:var(--rs-royal)"></i>Cette carte est collaborative : un voyage à raconter ?
+            <a href="#" data-bs-toggle="modal" data-bs-target="#shareModal">Partage ton récit</a>.
           </p>
         </div>
       </div>
@@ -371,22 +376,52 @@
       <div class="container-xl">
 
         <!-- Section header -->
-        <div class="mb-5" style="max-width:640px">
+        <div class="rs-bp-hero mb-4">
           <span class="badge rounded-pill rs-badge-kicker rs-badge-kicker-light mb-2">
             <i class="bi bi-ticket-perforated me-1"></i>Ressources
           </span>
-          <h2 class="rs-heading">Le wagon des bons plans</h2>
-          <p class="text-muted">
-            Bienvenue dans le wagon des bons plans ! Parce que le prix d'un billet peut parfois nous faire hésiter (oui, on a tous.tes déjà choisi le bus vert pomme pour économiser quelques euros), tu trouveras ici les meilleures astuces et ressources pour voyager en train à moindre coût.
+          <h2 class="rs-heading mb-3">Le wagon des <span class="rs-bp-highlight">bons plans</span></h2>
+          <p class="rs-bp-lead">Voyager en train sans se ruiner, c'est possible.</p>
+          <p class="text-muted mb-2">
+            Promos cachées, pass méconnus, trains de nuit et outils malins : tout ce qu'il faut savoir avant de réserver, rangé voiture par voiture. Parce qu'on a tous·tes déjà pris le bus vert pomme pour économiser quelques euros…
           </p>
-          <p class="text-muted fst-italic small mb-0">
-            <i class="bi bi-info-circle me-1"></i>Cette page est également collaborative ! Si tu as des bons plans à partager, n'hésite pas à
-            <a href="#contact">m'envoyer un message</a>.
+          <p class="text-muted small mb-0">
+            <i class="bi bi-chat-heart me-1" style="color:var(--rs-royal)"></i>Ce wagon est collaboratif : un bon plan à partager ?
+            <a href="#contact">Envoie-le moi</a>.
           </p>
         </div>
 
+        <!-- Quick-access "voitures" -->
+        <nav class="rs-bp-train mb-5" aria-label="Sommaire du wagon des bons plans">
+          <a href="#bp-promos" class="rs-bp-ticket">
+            <i class="bi bi-lightning-charge-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Billets à prix cassés</span>
+            <span class="rs-bp-teaser">Eurostar Snap, OUIGOSWAP, dernière minute…</span>
+          </a>
+          <a href="#bp-interrail" class="rs-bp-ticket">
+            <i class="bi bi-globe-europe-africa rs-bp-icon"></i>
+            <span class="rs-bp-title">Le pass Interrail</span>
+            <span class="rs-bp-teaser">Pas que pour les jeunes, et plein d'astuces.</span>
+          </a>
+          <a href="#bp-pays" class="rs-bp-ticket">
+            <i class="bi bi-flag-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Pass nationaux</span>
+            <span class="rs-bp-teaser">BritRail, Swiss Pass, Trenitalia : on compare.</span>
+          </a>
+          <a href="#bp-nuit" class="rs-bp-ticket rs-bp-ticket-night">
+            <i class="bi bi-moon-stars-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Trains de nuit</span>
+            <span class="rs-bp-teaser">Dormir à bord, économiser l'hôtel.</span>
+          </a>
+          <a href="#bp-planifier" class="rs-bp-ticket">
+            <i class="bi bi-signpost-split-fill rs-bp-icon"></i>
+            <span class="rs-bp-title">Planifier son trajet</span>
+            <span class="rs-bp-teaser">Seat61, Chronotrains &amp; co.</span>
+          </a>
+        </nav>
+
         <!-- ── Billets à prix réduits et promotions ───────────────────────── -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-promos" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Promotions</span>
@@ -433,7 +468,7 @@
         </div>
 
         <!-- Interrail -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-interrail" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Europe</span>
@@ -491,7 +526,7 @@
         </div>
 
         <!-- Offres par pays -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-pays" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Par pays</span>
@@ -523,7 +558,7 @@
         </div>
 
         <!-- ── Trains de nuit — dark card ─────────────────────────────────── -->
-        <div class="card rs-bento-featured rounded-4 mb-4 p-0">
+        <div id="bp-nuit" class="card rs-bento-featured rounded-4 mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-kicker">Nuit sur les rails</span>
@@ -571,7 +606,7 @@
         </div>
 
         <!-- ── Planifier son itinéraire ────────────────────────────────────── -->
-        <div class="card rs-bento-card mb-4 p-0">
+        <div id="bp-planifier" class="card rs-bento-card mb-4 p-0">
           <div class="card-body p-4 p-lg-5">
             <div class="d-flex align-items-center gap-3 mb-4">
               <span class="badge rounded-pill rs-badge-pink">Planification</span>
@@ -909,7 +944,7 @@
         </p>
         <button id="rs-cookie-accept" type="button">J'accepte — améliorer le site</button>
         <button id="rs-cookie-decline" type="button">Continuer sans accepter</button>
-        <p id="rs-cookie-legal"><a href="#legal">Politique de confidentialité</a></p>
+        <p id="rs-cookie-legal"><a href="#legalPanels">Politique de confidentialité</a></p>
       </div>
     </div>
 
@@ -945,6 +980,14 @@
         document.getElementById('rs-cookie-decline').addEventListener('click', function () {
           localStorage.setItem('rs_cookie_consent', 'declined');
           document.getElementById('rs-cookie-banner').style.display = 'none';
+        });
+        document.querySelector('#rs-cookie-legal a').addEventListener('click', function (e) {
+          // Masque le bandeau (aucun cookie posé tant qu'il n'y a pas de choix) et ouvre la politique
+          e.preventDefault();
+          document.getElementById('rs-cookie-banner').style.display = 'none';
+          var panel = document.getElementById('legalPanels');
+          bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).show();
+          setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth' }); }, 350);
         });
       })();
     </script>

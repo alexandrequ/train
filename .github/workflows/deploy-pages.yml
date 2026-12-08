@@ -38,10 +38,18 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Build site folder (without source/unused files)
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude '*.MOV' --exclude '*.mov' --exclude '*.md' --exclude '.DS_Store' \
+            --exclude 'test.js' --exclude 'rail-track.png' --exclude 'logo-source.svg'
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

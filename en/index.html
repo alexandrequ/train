@@ -866,7 +866,7 @@
         </p>
         <button id="rs-cookie-accept" type="button">Accept — help improve the site</button>
         <button id="rs-cookie-decline" type="button">Continue without accepting</button>
-        <p id="rs-cookie-legal"><a href="#legal">Privacy policy</a></p>
+        <p id="rs-cookie-legal"><a href="#legalPanels">Privacy policy</a></p>
       </div>
     </div>
 
@@ -917,6 +917,14 @@
         document.getElementById('rs-cookie-decline').addEventListener('click', function () {
           localStorage.setItem('rs_cookie_consent', 'declined');
           document.getElementById('rs-cookie-banner').style.display = 'none';
+        });
+        document.querySelector('#rs-cookie-legal a').addEventListener('click', function (e) {
+          // Masque le bandeau (aucun cookie posé tant qu'il n'y a pas de choix) et ouvre la politique
+          e.preventDefault();
+          document.getElementById('rs-cookie-banner').style.display = 'none';
+          var panel = document.getElementById('legalPanels');
+          bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).show();
+          setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth' }); }, 350);
         });
       })();
     </script>

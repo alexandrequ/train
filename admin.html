@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <script>
     (function() {
       const HASH = '5f51967664c781a6d0b91a5c40d7a5bd313960a070b3fde20783b32b8f7fb2fe';
@@ -812,9 +813,9 @@ function renderSubList() {
     const answers = Object.values(s.answers || {});
     const first = answers.find(a => a.answer && typeof a.answer === 'string')?.answer || '';
     return `<div class="sub-item" data-idx="${i}">
-      <div class="sub-item-date">${date} · #${s.id}</div>
-      <div class="sub-item-name">${s.ip || 'Soumission'}</div>
-      <div class="sub-item-snippet">${first.substring(0, 60)}</div>
+      <div class="sub-item-date">${date} · #${esc(s.id)}</div>
+      <div class="sub-item-name">${esc(s.ip || 'Soumission')}</div>
+      <div class="sub-item-snippet">${esc(first.substring(0, 60))}</div>
     </div>`;
   }).join('');
   el.querySelectorAll('.sub-item').forEach(el => {
@@ -832,13 +833,13 @@ function renderRawDetail(sub) {
   const el = document.getElementById('raw-detail');
   if (!sub) { el.innerHTML = ''; return; }
   const date = new Date(sub.created_at).toLocaleString('fr-FR');
-  let html = `<div class="p-3"><div class="mb-2" style="font-size:0.7rem;color:#aaa">ID: ${sub.id} · ${date}</div>`;
+  let html = `<div class="p-3"><div class="mb-2" style="font-size:0.7rem;color:#aaa">ID: ${esc(sub.id)} · ${date}</div>`;
   for (const a of Object.values(sub.answers || {})) {
     if (!a.answer) continue;
     const val = typeof a.answer === 'object' ? JSON.stringify(a.answer) : String(a.answer);
     html += `<div class="field-row">
-      <div class="field-label">${a.name || a.type}</div>
-      <div class="field-val">${val.replace(/\n/g,'<br>')}</div>
+      <div class="field-label">${esc(a.name || a.type)}</div>
+      <div class="field-val">${esc(val).replace(/\n/g,'<br>')}</div>
     </div>`;
   }
   el.innerHTML = html + '</div>';
@@ -912,8 +913,22 @@ function populateEditorFromSub(sub) {
   showEditor({ author: get('q23_textbox21'), route, depCode, arrCode, stopovers: stopovers.map(s => CITY_MAP[s.toLowerCase()]||'').filter(Boolean), duration, price, booking, narrative: get('q16_textarea14'), tips });
 }
 
+// Échappe le texte avant insertion dans le HTML : les soumissions JotForm sont publiques
+// et le token GitHub est stocké dans cette page.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function escDeep(v) {
+  if (typeof v === 'string') return esc(v);
+  if (Array.isArray(v)) return v.map(escDeep);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, escDeep(x)]));
+  return v;
+}
+
 function showEditor(p = {}) {
-  document.getElementById('editor-area').innerHTML = buildEditorHTML(p);
+  // Valeurs échappées : elles vont dans des attributs value="" et des <textarea>,
+  // que le navigateur décode, donc le texte édité reste identique.
+  document.getElementById('editor-area').innerHTML = buildEditorHTML(escDeep(p));
   document.getElementById('editor-statusbar').classList.remove('d-none');
   bindEditorEvents();
   updateIconPreview(0);

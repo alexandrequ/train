@@ -16,4 +16,3 @@ Puis ouvrir `http://127.0.0.1:8765/index.html`.
 
 - Remplacer les placeholders des pages légales: responsable de publication, email de contact, hébergeur.
 - Confirmer l'adresse email publique dans la section Contact.
-- Ajouter le fichier de police Tufuli Arabic dans `fonts/` si la licence le permet, puis déclarer le `@font-face` dans `styles.css`.
