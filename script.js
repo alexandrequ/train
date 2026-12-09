@@ -1283,3 +1283,63 @@ async function initStoryPage() {
     if (contentEl) contentEl.innerHTML = `<p class="text-muted py-5 text-center">${T.notFound}</p>`;
   }
 }
+
+// ─── WAGON DES BONS PLANS : cases = onglets ─────────────────────────────────
+// Chaque case affiche uniquement sa section en dessous (les autres sont
+// masquées). Sans JavaScript, tout reste affiché et les cases sont des ancres.
+function initBonsPlansTabs() {
+  const nav = document.querySelector('.rs-bp-train');
+  if (!nav) return;
+  const tabs = [...nav.querySelectorAll('.rs-bp-ticket')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('href').slice(1)));
+  if (!tabs.length || panels.some(p => !p)) return;
+
+  // Titre de groupe « Pass & cartes » : inutile en mode onglets
+  // (retiré plutôt que masqué : la classe d-flex de Bootstrap l'emporte sur hidden)
+  document.getElementById('bp-pass-header')?.remove();
+
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-controls', panels[i].id);
+    t.id = t.id || `${panels[i].id}-tab`;
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', t.id);
+  });
+
+  function select(i) {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    panels[i].classList.remove('rs-bp-panel-in');
+    void panels[i].offsetWidth; // relance l'animation
+    panels[i].classList.add('rs-bp-panel-in');
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', e => {
+      e.preventDefault();
+      select(i);
+      history.replaceState(null, '', `#${panels[i].id}`);
+    });
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      const n = (i + k + tabs.length) % tabs.length;
+      select(n);
+      tabs[n].focus();
+    });
+  });
+
+  // Lien direct (#bp-nuit…) : ouvre l'onglet correspondant
+  const fromHash = panels.findIndex(p => `#${p.id}` === location.hash);
+  select(fromHash >= 0 ? fromHash : 0);
+  if (fromHash >= 0) nav.scrollIntoView({ block: 'start' });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBonsPlansTabs);
+else initBonsPlansTabs();

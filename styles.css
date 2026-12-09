@@ -1841,3 +1841,25 @@ html, body { overflow-x: hidden; }
   .rs-bp-ticket, .rs-bp-icon { transition: none; }
   .rs-bp-ticket:hover { transform: none; }
 }
+
+/* Onglet actif + pointeur vers la section affichée */
+.rs-bp-ticket.is-active {
+  border-color: var(--rs-yellow);
+  box-shadow: 0 10px 30px rgba(8,14,29,0.10), 0 0 0 2px var(--rs-yellow);
+}
+.rs-bp-ticket.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -9px;
+  width: 16px; height: 16px;
+  background: inherit;
+  border-right: 2px solid var(--rs-yellow);
+  border-bottom: 2px solid var(--rs-yellow);
+  transform: translateX(-50%) rotate(45deg);
+}
+.rs-bp-ticket-night.is-active::after { background: var(--rs-navy); }
+.rs-bp-ticket:not(.is-active):hover { transform: translateY(-4px); }
+.rs-bp-panel-in { animation: rs-bp-fade 0.28s ease-out; }
+@keyframes rs-bp-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rs-bp-panel-in { animation: none; } }
+@media (max-width: 575.98px) { .rs-bp-ticket.is-active::after { display: none; } }

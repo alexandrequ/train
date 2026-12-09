@@ -1,0 +1,54 @@
+# Rail Stories
+
+> Rail Stories (railstories.eu) is a collaborative, bilingual (French/English) website about travelling Europe by train, mostly starting from Brussels. Travellers share first-hand train trip stories (route, duration, price, booking site, highlights), shown on an interactive map, alongside a practical guide to cheap train travel: Interrail, national rail passes, night trains, discount tickets and trip-planning tools.
+
+Every story exists in French (`/histoire/<code>/`) and English (`/en/histoire/<code>/`). Prices and durations are the travellers' own figures at the time of their trip. Content may be quoted with attribution and a link to the story page.
+
+## Main pages
+
+- [Home (English)](https://railstories.eu/en/): interactive map of the stories, latest trips, tips wagon
+- [Accueil (français)](https://railstories.eu/): même contenu en français
+- [Tips wagon: cheap train travel in Europe](https://railstories.eu/en/#tips): Interrail, national passes, night trains, discounted tickets, planning tools
+- [Full text for language models](https://railstories.eu/llms-full.txt): every story and the full tips guide in English, in one file
+
+## Train trip stories (English)
+
+- [Prague → Vienna](https://railstories.eu/en/histoire/40/): Austria, 04h10 by train, about 72 € — by Mathilde G.
+- [Brussels → Copenhagen](https://railstories.eu/en/histoire/208/): Denmark, 13h15 by train, about 85 € — by Mathilde G.
+- [Paris → Toulouse](https://railstories.eu/en/histoire/250-toulouse/): France, 09h30 by train, about 78 € — by Mathilde G.
+- [Brussels → Bordeaux](https://railstories.eu/en/histoire/250-bordeaux/): France, 06h00 by train, about 38 € — by Mathilde G.
+- [Lille → Marseille](https://railstories.eu/en/histoire/250-marseille/): France, 04h30 by train, about 19 € — by Mathilde G.
+- [Strasbourg → Arosa](https://railstories.eu/en/histoire/250-arosa/): France, 06h00 by train, about 106 € — by Mathilde G.
+- [Paris → Turin](https://railstories.eu/en/histoire/380/): Italy, 05h30 by train, about 37 € — by Mathilde G.
+- [Nairobi → Mombasa](https://railstories.eu/en/histoire/404/): Kenya, 5h35 by train, about 30 € — by Rom
+- [Brussels → Warsaw](https://railstories.eu/en/histoire/616/): Poland, 12h35 by train, about 140 € — by Mathilde Gs
+- [Lagos → Lisbon](https://railstories.eu/en/histoire/620/): Portugal, 04h30 by train, about 30 € — by Camille
+- [Riga → Moscow](https://railstories.eu/en/histoire/643/): Russia, 16h00 by train, about 37,55 € — by Mathilde Gs
+- [Brussels → Granada](https://railstories.eu/en/histoire/724-grenade/): Spain, 26h by train, about 300 € — by Mathilde G.
+- [Liège → Belgrade](https://railstories.eu/en/histoire/688/): Serbia, about 550 € — by Lorren
+- [Bratislava → Vrútky](https://railstories.eu/en/histoire/703/): Slovakia, 2h25 by train, about 6,20 € — by Mathilde
+- [Brussels → Ljubljana](https://railstories.eu/en/histoire/705/): Slovenia, about 150 € — by Rom
+- [Brussels → Luleå](https://railstories.eu/en/histoire/752/): Sweden, 03h20 by train, about 212 € — by Mathilde G.
+- [Liège → Lausanne](https://railstories.eu/en/histoire/756/): Switzerland, 08h05 by train, about 53 € — by Mathilde
+- [Denver → San Francisco](https://railstories.eu/en/histoire/840-california-zephyr/): United States, 35h00 by train, about 256 $
+- [Brussels → Grenoble](https://railstories.eu/en/histoire/250/): France, 5h00 by train, about 88 € — by Lola
+- [Brussels → Bilbao](https://railstories.eu/en/histoire/724/): Spain, 10h30 by train, about 70 € — by Mathilde
+- [Brussels → Rennes](https://railstories.eu/en/histoire/250-rennes/): France, 4h40 by train, about 60 € — by Lola
+- [Brussels → Marseille](https://railstories.eu/en/histoire/250-marseille-2/): France, 5h35 by train, about 80 € — by Lola
+- [Brussels → Bled](https://railstories.eu/en/histoire/705-bled/): Slovenia, 13h00 by train, about 80 € — by Mathilde
+- [Brussels → Nîmes](https://railstories.eu/en/histoire/250-nimes/): France, 5h30 by train, about 120 € — by Lola
+- [Brussels → Berlin](https://railstories.eu/en/histoire/276/): Germany, about 60 € — by Lola
+- [Brussels → Lorient](https://railstories.eu/en/histoire/250-lorient/): France, 5h30 by train, about 70 € — by Lola
+- [Brussels → Girona](https://railstories.eu/en/histoire/724-gerone/): Spain, 9h00 by train, about 198 € — by Lola
+- [Brussels → Lyon](https://railstories.eu/en/histoire/250-lyon/): France, 3h56 by train, about 80 € — by Lola
+- [Brussels → Geneva](https://railstories.eu/en/histoire/756-geneve/): Switzerland, 6h30 by train, about 265 € — by Léa
+- [Brussels → Milan](https://railstories.eu/en/histoire/380-milan/): Italy, 17h00 by train, about 80 € — by Mathilde
+- [Brussels → Syracuse](https://railstories.eu/en/histoire/380-syracuse/): Italy, 32h30 by train, about 55 € — by Valérie
+- [Brussels → Tromsø](https://railstories.eu/en/histoire/578/): Norway, 50h00 by train, about 300 € — by Kev Travel Train
+- [Brussels → Geneva](https://railstories.eu/en/histoire/756-geneve-2/): Switzerland, 4h30 by train, about 115,1 € — by Elinamusée
+
+## Optional
+
+- [Version française](https://railstories.eu/): French versions of every story, at https://railstories.eu/histoire/<code>/
+- [Sitemap](https://railstories.eu/sitemap.xml)
+- Contact: contact@railstories.eu

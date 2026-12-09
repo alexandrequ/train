@@ -1,6 +1,7 @@
 name: Build story pages
 
-# Régénère stories/routes.json (tracés réels), histoire/<code>/, en/histoire/<code>/ et sitemap.xml
+# Régénère stories/routes.json (tracés réels), histoire/<code>/, en/histoire/<code>/, sitemap.xml,
+# llms.txt / llms-full.txt et la liste JSON-LD des récits sur les pages d'accueil
 # dès qu'un récit est ajouté ou modifié (ex. publication depuis l'admin).
 on:
   push:
@@ -11,6 +12,8 @@ on:
       - 'en/histoire/index.html'
       - 'tools/build-stories.js'
       - 'tools/build-routes.js'
+      - 'bons-plans.json'
+      - 'en/index.html'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +39,7 @@ jobs:
 
       - name: Commit generated pages
         run: |
-          git add -A histoire en/histoire sitemap.xml stories/routes.json
+          git add -A histoire en/histoire sitemap.xml stories/routes.json llms.txt llms-full.txt index.html en/index.html
           if git diff --cached --quiet; then
             echo "Rien à mettre à jour"
             exit 0
