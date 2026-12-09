@@ -51,7 +51,7 @@ if (storyIndex) {
     if (data) pass(`stories/${code}.json — valid`);
   }
   const files  = readdirSync(join(ROOT, 'stories'))
-    .filter(f => f.endsWith('.json') && f !== 'index.json');
+    .filter(f => f.endsWith('.json') && f !== 'index.json' && f !== 'routes.json');
   const listed = new Set(storyIndex);
   for (const f of files) {
     const code = basename(f, '.json');

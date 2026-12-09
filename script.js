@@ -241,6 +241,12 @@ fetch(BASE + 'bons-plans.json')
 
 // ─── VILLE → COORDONNÉES ──────────────────────────────────────────────────────
 const CITY_TO_COORDS = {
+  // Gares principales (récits sans routePoints)
+  'lyon':          [45.761, 4.860],
+  'nîmes':         [43.833, 4.366],
+  'nimes':         [43.833, 4.366],
+  'rennes':        [48.104, -1.672],
+  'milan':         [45.486, 9.205],
   // Amérique du Nord
   'denver':        [39.739, -104.984],
   'san francisco': [37.774, -122.419],
@@ -403,6 +409,35 @@ const INTERRAIL_COUNTRIES = new Set([
 
 let STORIES = {};
 let STORY_INDEX = {};
+
+// Tracés ferroviaires réels (générés par tools/build-routes.js)
+let ROUTES = {};
+const _routesReady = fetch(BASE + 'stories/routes.json')
+  .then(r => (r.ok ? r.json() : {}))
+  .then(d => { ROUTES = d || {}; })
+  .catch(() => {});
+
+function decodePolyline(str) {
+  const pts = [];
+  let i = 0, lat = 0, lng = 0;
+  while (i < str.length) {
+    for (const axis of [0, 1]) {
+      let shift = 0, result = 0, b;
+      do { b = str.charCodeAt(i++) - 63; result |= (b & 0x1f) << shift; shift += 5; } while (b >= 0x20);
+      const d = (result & 1) ? ~(result >> 1) : (result >> 1);
+      if (axis === 0) lat += d; else lng += d;
+    }
+    pts.push([lat / 1e5, lng / 1e5]);
+  }
+  return pts;
+}
+
+const _decodedRoutes = {};
+function railLine(slug) {
+  const r = slug && ROUTES[slug];
+  if (!r || !r.line) return null;
+  return _decodedRoutes[slug] || (_decodedRoutes[slug] = decodePolyline(r.line));
+}
 let _storiesLoaded = false;
 let _mapPending    = false;
 let currentStoryData = null;
@@ -448,7 +483,8 @@ function makeRouteSnapper() {
 function initRouteMap(route) {
   const el = document.getElementById('sp-route-map');
   if (!el) return;
-  const customPoints = currentStoryData?.routePoints;
+  const real = railLine(currentStoryData?._slug);
+  const customPoints = real || currentStoryData?.routePoints;
   const coords = (customPoints && customPoints.length >= 2) ? customPoints : routeCoords(route);
   if (coords.length < 2) { el.style.display = 'none'; return; }
   if (_routeMap) { _routeMap.remove(); _routeMap = null; }
@@ -458,7 +494,12 @@ function initRouteMap(route) {
     attributionControl: false,
   });
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=' + CARTO_API_KEY, { maxZoom: 19 }).addTo(_routeMap);
-  const line = L.polyline(coords, { color: '#2f4858', weight: 2.5, opacity: 0.85, dashArray: '6 4' }).addTo(_routeMap);
+  const line = L.polyline(coords, real
+    ? { color: '#2f4858', weight: 3, opacity: 0.9, lineJoin: 'round' }
+    : { color: '#2f4858', weight: 2.5, opacity: 0.85, dashArray: '6 4' }).addTo(_routeMap);
+  (currentStoryData?.stops || []).forEach(c => {
+    L.circleMarker(c, { radius: 3.5, fillColor: '#fff', color: '#2f4858', weight: 2, fillOpacity: 1 }).addTo(_routeMap);
+  });
   const markerPoints = customPoints ? [coords[0], coords[coords.length - 1]] : coords;
   markerPoints.forEach(c => {
     L.circleMarker(c, { radius: 5, fillColor: '#2f4858', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(_routeMap);
@@ -496,12 +537,13 @@ function buildStoryIndex() {
 if (!window.RS_STORY_PAGE) {
   fetch(BASE + 'stories/index.json')
     .then(r => r.json())
+    .then(codes => _routesReady.then(() => codes))
     .then(codes => Promise.allSettled(
       codes.map(code =>
         fetch(BASE + `stories/${code}.json`).then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
-        }).then(data => [code, cleanData(data)])
+        }).then(data => [code, Object.assign(cleanData(data), { _slug: code })])
       )
     ))
     .then(results => {
@@ -566,14 +608,21 @@ function showCountryRoutes(map, storiesForCode) {
   const snap = makeRouteSnapper();
   const storyRoutes = [];
   storiesForCode.forEach(([slug, data]) => {
+    const real = railLine(slug);
+    if (real) { storyRoutes.push({ slug, data, coords: real, real: true }); return; }
     const raw = (data.routePoints && data.routePoints.length >= 2)
       ? data.routePoints : routeCoords(data.route);
     if (raw.length >= 2) storyRoutes.push({ slug, data, coords: raw.map(snap) });
   });
 
-  // Draw each physical segment only once (deduplicated)
+  // Real rail geometry: drawn as is (shared tracks overlap naturally).
+  // Fallback (no geometry): each physical segment drawn once, dashed.
   const seenSegs = new Set();
-  storyRoutes.forEach(({ coords }) => {
+  storyRoutes.forEach(({ coords, real }) => {
+    if (real) {
+      L.polyline(coords, { color: '#2f4858', weight: 3, opacity: 0.85, lineJoin: 'round' }).addTo(_routeOverlays);
+      return;
+    }
     for (let i = 0; i < coords.length - 1; i++) {
       const a = coords[i], b = coords[i + 1];
       const key = `${a[0]},${a[1]}|${b[0]},${b[1]}`;
@@ -594,7 +643,7 @@ function showCountryRoutes(map, storiesForCode) {
         <div class="rs-rt-stripe"></div>
         <div class="rs-rt-body">
           <div class="rs-rt-station">
-            <span class="rs-rt-label">Départ</span>
+            <span class="rs-rt-label">${T.departure}</span>
             <span class="rs-rt-city">${parts[0]}</span>
           </div>
           <div class="rs-rt-connector">
@@ -603,7 +652,7 @@ function showCountryRoutes(map, storiesForCode) {
             <span class="rs-rt-dash"></span>
           </div>
           <div class="rs-rt-station rs-rt-station--arr">
-            <span class="rs-rt-label">Arrivée</span>
+            <span class="rs-rt-label">${T.arrival}</span>
             <span class="rs-rt-city">${parts[parts.length - 1]}</span>
           </div>
         </div>
@@ -1151,8 +1200,9 @@ async function initStoryPage() {
     ]);
 
     BONS_PLANS = cleanData(bonsPlans);
-    data = cleanData(data);
+    data = Object.assign(cleanData(data), { _slug: code });
     currentStoryData = data;
+    await _routesReady;
 
     const countryCode = String(data.countryCode || code.split('-')[0]);
     const parts = (data.route || data.name).split('→').map(s => s.trim());
