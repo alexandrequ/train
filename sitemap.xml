@@ -113,6 +113,38 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://railstories.eu/histoire/250/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/250/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/250/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/en/histoire/250/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/250/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/250/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/histoire/276/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/276/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/276/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/en/histoire/276/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/276/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/276/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://railstories.eu/histoire/380/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/380/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/380/"/>
@@ -257,6 +289,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://railstories.eu/histoire/724/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/724/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/724/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/en/histoire/724/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/724/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/724/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://railstories.eu/histoire/752/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/752/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/752/"/>
@@ -300,38 +348,6 @@
     <loc>https://railstories.eu/en/histoire/840-california-zephyr/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/840-california-zephyr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/840-california-zephyr/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/histoire/250/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/250/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/250/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/en/histoire/250/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/250/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/250/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/histoire/724/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/724/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/724/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/en/histoire/724/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/724/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/724/"/>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -396,22 +412,6 @@
     <loc>https://railstories.eu/en/histoire/250-nimes/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/250-nimes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/250-nimes/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/histoire/276/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/276/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/276/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://railstories.eu/en/histoire/276/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/276/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/276/"/>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -541,6 +541,22 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/756-geneve-2/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/756-geneve-2/"/>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/histoire/840/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/840/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/840/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://railstories.eu/en/histoire/840/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://railstories.eu/histoire/840/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railstories.eu/en/histoire/840/"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
