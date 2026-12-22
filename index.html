@@ -735,36 +735,34 @@
     <!-- ═══ CONTACT ════════════════════════════════════════════════════════════════ -->
     <section id="contact" class="py-5 rs-section-light border-top">
       <div class="container-xl">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
             <span class="badge rounded-pill rs-badge-kicker rs-badge-kicker-light mb-2">
               <i class="bi bi-envelope me-1"></i>Contact
             </span>
-            <h2 class="rs-heading rs-heading-nowrap">Une question, une idée, un bon plan ?</h2>
-            <!-- <p class="text-muted mb-4">
-              Rail Stories est un projet collaboratif avant tout. N'hésite pas à me contacter pour
-              toute suggestion, contribution, ou simplement pour un message d'une amoureuse du rail à une autre.
-            </p> -->
-            <a href="mailto:contact@railstories.eu" class="btn btn-warning rounded-pill fw-bold px-4">
-              <i class="bi bi-envelope me-1"></i>Envoyer un message
+            <h2 class="rs-heading mb-3">Une question, une idée, un bon plan ?</h2>
+            <p class="text-muted mb-4 rs-contact-lead">Rail Stories est un projet collaboratif. Une suggestion, un itinéraire à partager ou juste envie d'écrire ? Ma boîte est ouverte.</p>
+            <a href="mailto:contact@railstories.eu" class="btn btn-warning rounded-pill fw-bold px-4 py-2">
+              <i class="bi bi-envelope me-2"></i>Envoyer un message
             </a>
           </div>
-          <div class="col-lg-4 offset-lg-1">
-            <div class="card border-0 rounded-4 text-white rs-contact-card p-2">
-              <div class="card-body d-flex flex-column gap-3">
-                <div class="d-flex align-items-center gap-3">
-                  <i class="bi bi-globe2 fs-5 text-warning flex-shrink-0"></i>
-                  <span class="small fw-semibold">railstories.eu</span>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                  <i class="bi bi-envelope fs-5 text-warning flex-shrink-0"></i>
-                  <a href="mailto:contact@railstories.eu" class="small fw-semibold text-decoration-none" style="color:inherit">contact@railstories.eu</a>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                  <i class="bi bi-instagram fs-5 text-warning flex-shrink-0"></i>
-                  <a href="https://www.instagram.com/railstories.eu/" target="_blank" rel="noopener" class="small fw-semibold text-decoration-none" style="color:inherit">@railstories.eu</a>
-                </div>
-              </div>
+          <div class="col-lg-5 offset-lg-1">
+            <div class="rs-contact-list">
+              <a href="mailto:contact@railstories.eu" class="rs-contact-row">
+                <span class="rs-contact-ico"><i class="bi bi-envelope"></i></span>
+                <span class="flex-grow-1"><span class="rs-contact-label">E-mail</span>contact@railstories.eu</span>
+                <i class="bi bi-arrow-up-right rs-contact-arrow"></i>
+              </a>
+              <a href="https://www.instagram.com/railstories.eu/" target="_blank" rel="noopener" class="rs-contact-row">
+                <span class="rs-contact-ico"><i class="bi bi-instagram"></i></span>
+                <span class="flex-grow-1"><span class="rs-contact-label">Suis l'aventure sur Instagram</span>@railstories.eu</span>
+                <i class="bi bi-arrow-up-right rs-contact-arrow"></i>
+              </a>
+              <a href="https://railstories.eu" class="rs-contact-row">
+                <span class="rs-contact-ico"><i class="bi bi-globe2"></i></span>
+                <span class="flex-grow-1"><span class="rs-contact-label">Site</span>railstories.eu</span>
+                <i class="bi bi-arrow-up-right rs-contact-arrow"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -772,20 +770,42 @@
     </section>
 
     <!-- ═══ FOOTER ═════════════════════════════════════════════════════════════════ -->
-    <footer class="rs-footer py-4">
+    <footer class="rs-footer pt-5 pb-4">
       <div class="container-xl">
-        <div class="mb-3">
-          <img src="logo-blue.png" alt="Rail Stories" height="64" class="rs-footer-logo mb-1" />
+        <div class="row g-4 mb-4">
+          <div class="col-md-5">
+            <img src="logo-blue.png" alt="Rail Stories" height="64" class="rs-footer-logo mb-3" />
+            <p class="rs-footer-tagline mb-0">La carte collaborative des voyages en train en Europe.</p>
+          </div>
+          <div class="col-6 col-md-3 offset-md-1">
+            <div class="rs-footer-title">Explorer</div>
+            <ul class="rs-footer-links">
+              <li><a href="#carte">La carte des voyages</a></li>
+              <li><a href="#bons-plans">Le wagon des bons plans</a></li>
+              <li><a href="#je-monte">Je monte à bord</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="rs-footer-title">Suivre</div>
+            <ul class="rs-footer-links">
+              <li><a href="https://www.instagram.com/railstories.eu/" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+              <li><a href="mailto:contact@railstories.eu"><i class="bi bi-envelope me-2"></i>E-mail</a></li>
+            </ul>
+          </div>
         </div>
 
-        <button class="btn btn-sm rs-legal-btn rounded-pill mb-3" id="legal-toggle"
-          data-bs-toggle="collapse" data-bs-target="#legalPanels" aria-expanded="false">
-          <i class="bi bi-file-text me-1"></i>Pages légales
-          <i class="bi bi-chevron-down ms-1 rs-chevron"></i>
-        </button>
+        <div class="border-top rs-footer-divider pt-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+          <p class="rs-footer-copy mb-0">&copy; 2026 Rail Stories. Fait avec <i class="bi bi-heart-fill text-warning small"></i> pour les amoureux·ses du rail.</p>
+          <button class="btn btn-sm rs-legal-btn rounded-pill" id="legal-toggle"
+            data-bs-toggle="collapse" data-bs-target="#legalPanels" aria-expanded="false">
+            <i class="bi bi-file-text me-1"></i>Pages légales
+            <i class="bi bi-chevron-down ms-1 rs-chevron"></i>
+          </button>
+        </div>
 
         <div class="collapse" id="legalPanels">
-          <div class="row g-3 mb-4">
+          <div class="row g-3 pt-4">
             <div class="col-lg-4">
               <div class="rs-legal-card rounded-3 p-3">
                 <h6 class="text-white mb-3">Mentions légales</h6>
@@ -845,10 +865,6 @@
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="border-top rs-footer-divider pt-3">
-          <p class="rs-footer-copy mb-0">&copy; 2026 Rail Stories. Fait avec <i class="bi bi-heart-fill text-warning small"></i> pour les amoureux·ses du rail.</p>
         </div>
       </div>
     </footer>

@@ -497,9 +497,6 @@ function initRouteMap(route) {
   const line = L.polyline(coords, real
     ? { color: '#2f4858', weight: 3, opacity: 0.9, lineJoin: 'round' }
     : { color: '#2f4858', weight: 2.5, opacity: 0.85, dashArray: '6 4' }).addTo(_routeMap);
-  (currentStoryData?.stops || []).forEach(c => {
-    L.circleMarker(c, { radius: 3.5, fillColor: '#fff', color: '#2f4858', weight: 2, fillOpacity: 1 }).addTo(_routeMap);
-  });
   const markerPoints = customPoints ? [coords[0], coords[coords.length - 1]] : coords;
   markerPoints.forEach(c => {
     L.circleMarker(c, { radius: 5, fillColor: '#2f4858', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(_routeMap);
@@ -664,17 +661,6 @@ function showCountryRoutes(map, storiesForCode) {
       .on('mouseout',  () => { if (highlight) { highlight.remove(); highlight = null; } })
       .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/${encodeURIComponent(slug)}/`; })
       .addTo(_routeOverlays);
-
-    // Intermediate stop markers (train changes)
-    (data.stops || []).forEach(raw => {
-      const c = snap(raw);
-      const mk = `${c[0]},${c[1]}`;
-      if (seenMarkers.has(mk)) return;
-      seenMarkers.add(mk);
-      L.circleMarker(c, { radius: 4, fillColor: '#fff', color: '#2f4858', weight: 2, fillOpacity: 1 })
-        .on('click', (e) => { L.DomEvent.stopPropagation(e); window.location.href = `${BASE}histoire/${encodeURIComponent(slug)}/`; })
-        .addTo(_routeOverlays);
-    });
 
     // Endpoint markers (deduplicated)
     [coords[0], coords[coords.length - 1]].forEach(c => {
@@ -1271,6 +1257,7 @@ async function initStoryPage() {
     `;
 
     if (data.route) requestAnimationFrame(() => initRouteMap(data.route));
+
 
     contentEl.addEventListener('click', e => {
       const photoEl = e.target.closest('.sp-photo');

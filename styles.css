@@ -630,7 +630,6 @@ body { background: #fff; }
 
 /* ─── JE MONTE À BORD CTA ────────────────────────────────────────────────── */
 .rs-board-card {
-  max-width: 780px;
   background: linear-gradient(135deg, var(--rs-night) 0%, var(--rs-navy) 100%);
   border-radius: 1.25rem;
   box-shadow: 0 10px 34px rgba(8,14,29,0.22);
@@ -1061,6 +1060,48 @@ a.rs-resource-card:hover {
   color: var(--rs-night) !important;
 }
 
+.rs-contact-lead { max-width: 520px; line-height: 1.6; }
+.rs-contact-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.rs-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border: 1px solid rgba(47,72,88,0.12);
+  border-radius: 1rem;
+  color: var(--rs-night);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.rs-contact-row:hover {
+  color: var(--rs-night);
+  border-color: var(--rs-yellow);
+  box-shadow: 0 8px 24px rgba(47,72,88,0.1);
+  transform: translateY(-2px);
+}
+.rs-contact-ico {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(233,196,106,0.18);
+  color: #a9821f;
+  font-size: 1.15rem;
+}
+.rs-contact-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6c757d;
+  margin-bottom: 0.1rem;
+}
+.rs-contact-arrow { color: rgba(47,72,88,0.35); transition: color 0.15s, transform 0.15s; }
+.rs-contact-row:hover .rs-contact-arrow { color: var(--rs-night); transform: translate(2px,-2px); }
+
 /* ─── FOOTER ─────────────────────────────────────────────────────────────── */
 .rs-footer {
   background: var(--rs-navy);
@@ -1083,6 +1124,18 @@ a.rs-resource-card:hover {
 .rs-legal-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--rs-sky); margin-top: 0.8rem; margin-bottom: 0.28rem; }
 .rs-footer-divider { border-color: rgba(255,255,255,0.15) !important; }
 .rs-footer-copy { font-size: 0.76rem; color: rgba(255,255,255,0.7); }
+.rs-footer-tagline { font-size: 0.9rem; color: rgba(255,255,255,0.7); max-width: 300px; line-height: 1.55; }
+.rs-footer-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rs-yellow);
+  margin-bottom: 0.8rem;
+}
+.rs-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.rs-footer-links a { color: rgba(255,255,255,0.8); font-size: 0.88rem; text-decoration: none; transition: color 0.15s; }
+.rs-footer-links a:hover { color: var(--rs-yellow); }
 
 .rs-footer .text-white,
 .rs-footer .text-white-50 {
