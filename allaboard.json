@@ -1,0 +1,5 @@
+{
+  "_doc": "Réservation via All Aboard (allaboard.eu). publicKey : clé API restreinte aux scopes « live » + « live:payments:stripe » (ou test + test:payments:stripe en test). Jamais une clé avec orders:read, payments:wallet ou payments:invoice : elle est visible par tous les visiteurs. Laisser vide pour désactiver.",
+  "env": "test",
+  "publicKey": ""
+}

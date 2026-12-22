@@ -1,0 +1,1005 @@
+{
+  "updated": "2026-12",
+  "interrail": [
+    "40",
+    "56",
+    "70",
+    "100",
+    "191",
+    "203",
+    "208",
+    "246",
+    "250",
+    "276",
+    "300",
+    "348",
+    "372",
+    "380",
+    "440",
+    "442",
+    "499",
+    "528",
+    "578",
+    "616",
+    "620",
+    "642",
+    "688",
+    "703",
+    "705",
+    "724",
+    "752",
+    "756",
+    "792",
+    "807",
+    "826"
+  ],
+  "outside": [
+    "4",
+    "112",
+    "124",
+    "156",
+    "356",
+    "392",
+    "404",
+    "643",
+    "804",
+    "840"
+  ],
+  "operators": {
+    "interrail": {
+      "name": "Interrail",
+      "url": "https://www.interrail.eu/en/plan-your-trip/reservations"
+    },
+    "raileurope": {
+      "name": "Rail Europe",
+      "url": "https://www.raileurope.com/en"
+    },
+    "sncf": {
+      "name": "SNCF Connect",
+      "url": "https://www.sncf-connect.com"
+    },
+    "eurostar": {
+      "name": "Eurostar",
+      "url": "https://www.eurostar.com"
+    },
+    "db": {
+      "name": "DB",
+      "url": "https://www.bahn.com"
+    },
+    "obb": {
+      "name": "ÖBB",
+      "url": "https://www.oebb.at"
+    },
+    "nightjet": {
+      "name": "Nightjet",
+      "url": "https://www.nightjet.com"
+    },
+    "es": {
+      "name": "European Sleeper",
+      "url": "https://www.europeansleeper.eu"
+    },
+    "sbb": {
+      "name": "SBB CFF FFS",
+      "url": "https://www.sbb.ch"
+    },
+    "trenitalia": {
+      "name": "Trenitalia",
+      "url": "https://www.trenitalia.com"
+    },
+    "renfe": {
+      "name": "Renfe",
+      "url": "https://www.renfe.com"
+    },
+    "cp": {
+      "name": "CP",
+      "url": "https://www.cp.pt"
+    },
+    "sj": {
+      "name": "SJ",
+      "url": "https://www.sj.se"
+    },
+    "vy": {
+      "name": "Vy",
+      "url": "https://www.vy.no"
+    },
+    "dsb": {
+      "name": "DSB",
+      "url": "https://www.dsb.dk"
+    },
+    "vr": {
+      "name": "VR",
+      "url": "https://www.vr.fi"
+    },
+    "pkp": {
+      "name": "PKP Intercity",
+      "url": "https://www.intercity.pl"
+    },
+    "cd": {
+      "name": "České dráhy",
+      "url": "https://www.cd.cz"
+    },
+    "sz": {
+      "name": "Slovenske železnice",
+      "url": "https://potniski.sz.si"
+    },
+    "mav": {
+      "name": "MÁV",
+      "url": "https://www.mavcsoport.hu"
+    }
+  },
+  "countries": {
+    "250": [
+      {
+        "id": "tgv",
+        "fr": "TGV INOUI",
+        "en": "TGV INOUI",
+        "res": "yes",
+        "fee": [
+          10,
+          20
+        ],
+        "book": "raileurope",
+        "noteFr": "Places « pass » en nombre limité : réserve tôt.",
+        "noteEn": "Limited pass-holder quotas: book early."
+      },
+      {
+        "id": "intercites",
+        "fr": "Intercités (jour)",
+        "en": "Intercités (day)",
+        "res": "yes",
+        "fee": [
+          10,
+          10
+        ],
+        "book": "raileurope"
+      },
+      {
+        "id": "intercites-nuit",
+        "fr": "Intercités de nuit",
+        "en": "Intercités night train",
+        "res": "yes",
+        "fee": [
+          20,
+          40
+        ],
+        "book": "raileurope"
+      },
+      {
+        "id": "ouigo",
+        "fr": "OUIGO",
+        "en": "OUIGO",
+        "res": "invalid",
+        "book": "sncf"
+      },
+      {
+        "id": "ter",
+        "fr": "TER (régional)",
+        "en": "TER (regional)",
+        "res": "no"
+      }
+    ],
+    "276": [
+      {
+        "id": "ice",
+        "fr": "ICE / IC",
+        "en": "ICE / IC",
+        "res": "opt",
+        "fee": [
+          5,
+          5
+        ],
+        "book": "db",
+        "noteFr": "Conseillée en été et le week-end.",
+        "noteEn": "Advised in summer and at weekends."
+      },
+      {
+        "id": "flixtrain",
+        "fr": "FlixTrain",
+        "en": "FlixTrain",
+        "res": "invalid"
+      },
+      {
+        "id": "regio",
+        "fr": "RE / RB (régional)",
+        "en": "RE / RB (regional)",
+        "res": "no"
+      }
+    ],
+    "56": [
+      {
+        "id": "ic",
+        "fr": "IC SNCB",
+        "en": "SNCB IC",
+        "res": "no"
+      }
+    ],
+    "528": [
+      {
+        "id": "ic",
+        "fr": "IC NS",
+        "en": "NS IC",
+        "res": "no"
+      }
+    ],
+    "40": [
+      {
+        "id": "railjet",
+        "fr": "Railjet / IC",
+        "en": "Railjet / IC",
+        "res": "opt",
+        "fee": [
+          3,
+          3
+        ],
+        "book": "obb"
+      },
+      {
+        "id": "regio",
+        "fr": "REX / régional",
+        "en": "REX / regional",
+        "res": "no"
+      }
+    ],
+    "756": [
+      {
+        "id": "ic",
+        "fr": "IC / IR",
+        "en": "IC / IR",
+        "res": "no"
+      },
+      {
+        "id": "panoramic",
+        "fr": "Train panoramique (Glacier, Bernina…)",
+        "en": "Panoramic train (Glacier, Bernina…)",
+        "res": "yes",
+        "fee": [
+          10,
+          50
+        ],
+        "book": "sbb"
+      }
+    ],
+    "380": [
+      {
+        "id": "frecce",
+        "fr": "Frecciarossa / Frecciargento",
+        "en": "Frecciarossa / Frecciargento",
+        "res": "yes",
+        "fee": [
+          10,
+          13
+        ],
+        "book": "trenitalia"
+      },
+      {
+        "id": "intercity",
+        "fr": "Intercity",
+        "en": "Intercity",
+        "res": "yes",
+        "fee": [
+          3,
+          5
+        ],
+        "book": "trenitalia"
+      },
+      {
+        "id": "icn",
+        "fr": "Intercity Notte (nuit)",
+        "en": "Intercity Notte (night)",
+        "res": "yes",
+        "fee": [
+          15,
+          40
+        ],
+        "book": "trenitalia"
+      },
+      {
+        "id": "italo",
+        "fr": "Italo",
+        "en": "Italo",
+        "res": "invalid"
+      },
+      {
+        "id": "regionale",
+        "fr": "Regionale",
+        "en": "Regionale",
+        "res": "no"
+      }
+    ],
+    "724": [
+      {
+        "id": "ave",
+        "fr": "AVE / Alvia",
+        "en": "AVE / Alvia",
+        "res": "yes",
+        "fee": [
+          10,
+          23
+        ],
+        "book": "renfe"
+      },
+      {
+        "id": "md",
+        "fr": "Media Distancia",
+        "en": "Media Distancia",
+        "res": "yes",
+        "fee": [
+          4,
+          7
+        ],
+        "book": "renfe"
+      },
+      {
+        "id": "lowcost",
+        "fr": "Avlo / Iryo / OUIGO España",
+        "en": "Avlo / Iryo / OUIGO España",
+        "res": "invalid"
+      },
+      {
+        "id": "cercanias",
+        "fr": "Cercanías / Rodalies",
+        "en": "Cercanías / Rodalies",
+        "res": "no"
+      }
+    ],
+    "620": [
+      {
+        "id": "ap",
+        "fr": "Alfa Pendular / Intercidades",
+        "en": "Alfa Pendular / Intercidades",
+        "res": "yes",
+        "fee": [
+          5,
+          10
+        ],
+        "book": "cp"
+      },
+      {
+        "id": "regional",
+        "fr": "Regional",
+        "en": "Regional",
+        "res": "no"
+      }
+    ],
+    "752": [
+      {
+        "id": "sj",
+        "fr": "SJ Snabbtåg (grande vitesse)",
+        "en": "SJ high-speed",
+        "res": "yes",
+        "fee": [
+          5,
+          10
+        ],
+        "book": "sj"
+      },
+      {
+        "id": "night",
+        "fr": "Train de nuit SJ / Vy",
+        "en": "SJ / Vy night train",
+        "res": "yes",
+        "fee": [
+          20,
+          60
+        ],
+        "book": "sj"
+      },
+      {
+        "id": "regional",
+        "fr": "Régional",
+        "en": "Regional",
+        "res": "no"
+      }
+    ],
+    "578": [
+      {
+        "id": "long",
+        "fr": "Grandes lignes (Vy, SJ Nord, Go-Ahead)",
+        "en": "Long distance (Vy, SJ Nord, Go-Ahead)",
+        "res": "yes",
+        "fee": [
+          6,
+          10
+        ],
+        "book": "vy"
+      },
+      {
+        "id": "night",
+        "fr": "Train de nuit",
+        "en": "Night train",
+        "res": "yes",
+        "fee": [
+          20,
+          60
+        ],
+        "book": "vy"
+      },
+      {
+        "id": "regional",
+        "fr": "Régional",
+        "en": "Regional",
+        "res": "no"
+      }
+    ],
+    "208": [
+      {
+        "id": "ic",
+        "fr": "IC / Lyn",
+        "en": "IC / Lyn",
+        "res": "opt",
+        "fee": [
+          3,
+          3
+        ],
+        "book": "dsb"
+      }
+    ],
+    "246": [
+      {
+        "id": "ic",
+        "fr": "IC / Pendolino",
+        "en": "IC / Pendolino",
+        "res": "yes",
+        "fee": [
+          3,
+          7
+        ],
+        "book": "vr"
+      },
+      {
+        "id": "night",
+        "fr": "Train de nuit (Santa Claus Express)",
+        "en": "Night train (Santa Claus Express)",
+        "res": "yes",
+        "fee": [
+          20,
+          60
+        ],
+        "book": "vr"
+      }
+    ],
+    "616": [
+      {
+        "id": "pkp",
+        "fr": "EIP / EIC / IC / TLK",
+        "en": "EIP / EIC / IC / TLK",
+        "res": "yes",
+        "fee": [
+          2,
+          8
+        ],
+        "book": "pkp"
+      },
+      {
+        "id": "regio",
+        "fr": "Régional",
+        "en": "Regional",
+        "res": "no"
+      }
+    ],
+    "203": [
+      {
+        "id": "cd",
+        "fr": "EC / IC / railjet ČD",
+        "en": "ČD EC / IC / railjet",
+        "res": "opt",
+        "fee": [
+          3,
+          3
+        ],
+        "book": "cd"
+      },
+      {
+        "id": "private",
+        "fr": "RegioJet / Leo Express",
+        "en": "RegioJet / Leo Express",
+        "res": "invalid"
+      }
+    ],
+    "703": [
+      {
+        "id": "zssk",
+        "fr": "IC / R ZSSK",
+        "en": "ZSSK IC / R",
+        "res": "no"
+      },
+      {
+        "id": "private",
+        "fr": "RegioJet",
+        "en": "RegioJet",
+        "res": "invalid"
+      }
+    ],
+    "705": [
+      {
+        "id": "ics",
+        "fr": "InterCity Slovenija",
+        "en": "InterCity Slovenija",
+        "res": "yes",
+        "fee": [
+          3,
+          5
+        ],
+        "book": "sz"
+      },
+      {
+        "id": "regional",
+        "fr": "Régional",
+        "en": "Regional",
+        "res": "no"
+      }
+    ],
+    "348": [
+      {
+        "id": "ic",
+        "fr": "IC",
+        "en": "IC",
+        "res": "yes",
+        "fee": [
+          1,
+          5
+        ],
+        "book": "mav"
+      }
+    ],
+    "826": [
+      {
+        "id": "national",
+        "fr": "Trains britanniques (LNER, Avanti…)",
+        "en": "British trains (LNER, Avanti…)",
+        "res": "opt",
+        "fee": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "caledonian",
+        "fr": "Caledonian Sleeper",
+        "en": "Caledonian Sleeper",
+        "res": "yes",
+        "fee": [
+          60,
+          200
+        ],
+        "book": "interrail"
+      }
+    ]
+  },
+  "international": [
+    {
+      "id": "eurostar-london",
+      "fr": "Eurostar (Londres)",
+      "en": "Eurostar (London)",
+      "countries": [
+        "826",
+        "250",
+        "56",
+        "528"
+      ],
+      "must": "826",
+      "res": "yes",
+      "fee": [
+        30,
+        40
+      ],
+      "book": "eurostar",
+      "noteFr": "Tarif « pass » à réserver sur eurostar.com ; places limitées.",
+      "noteEn": "Pass-holder fare on eurostar.com; limited seats.",
+      "cities": [
+        "london",
+        "londres",
+        "paris",
+        "lille",
+        "bruxelles",
+        "brussels",
+        "amsterdam",
+        "rotterdam"
+      ]
+    },
+    {
+      "id": "eurostar",
+      "fr": "Eurostar (ex-Thalys)",
+      "en": "Eurostar (ex-Thalys)",
+      "countries": [
+        "250",
+        "56",
+        "528",
+        "276"
+      ],
+      "res": "yes",
+      "fee": [
+        15,
+        30
+      ],
+      "book": "eurostar",
+      "cities": [
+        "paris",
+        "bruxelles",
+        "brussels",
+        "liege",
+        "anvers",
+        "antwerp",
+        "rotterdam",
+        "amsterdam",
+        "cologne",
+        "koln",
+        "aix-la-chapelle",
+        "aachen",
+        "dusseldorf",
+        "essen",
+        "dortmund"
+      ]
+    },
+    {
+      "id": "tgv-intl",
+      "fr": "TGV INOUI / ICE international",
+      "en": "International TGV INOUI / ICE",
+      "countries": [
+        "250",
+        "276",
+        "56",
+        "442"
+      ],
+      "must": "250",
+      "res": "yes",
+      "fee": [
+        15,
+        30
+      ],
+      "book": "raileurope"
+    },
+    {
+      "id": "lyria",
+      "fr": "TGV Lyria",
+      "en": "TGV Lyria",
+      "countries": [
+        "250",
+        "756"
+      ],
+      "res": "yes",
+      "fee": [
+        25,
+        40
+      ],
+      "book": "raileurope"
+    },
+    {
+      "id": "fr-it",
+      "fr": "Frecciarossa / TGV France–Italie",
+      "en": "Frecciarossa / TGV France–Italy",
+      "countries": [
+        "250",
+        "380"
+      ],
+      "res": "yes",
+      "fee": [
+        15,
+        35
+      ],
+      "book": "trenitalia"
+    },
+    {
+      "id": "fr-es",
+      "fr": "TGV / AVE France–Espagne",
+      "en": "TGV / AVE France–Spain",
+      "countries": [
+        "250",
+        "724"
+      ],
+      "res": "yes",
+      "fee": [
+        25,
+        40
+      ],
+      "book": "renfe"
+    },
+    {
+      "id": "ice-intl",
+      "fr": "ICE / IC international",
+      "en": "International ICE / IC",
+      "countries": [
+        "276",
+        "56",
+        "528",
+        "40",
+        "756",
+        "208",
+        "203"
+      ],
+      "res": "opt",
+      "fee": [
+        5,
+        5
+      ],
+      "book": "db"
+    },
+    {
+      "id": "ec-ch-it",
+      "fr": "EuroCity Suisse–Italie",
+      "en": "EuroCity Switzerland–Italy",
+      "countries": [
+        "756",
+        "380"
+      ],
+      "res": "yes",
+      "fee": [
+        10,
+        13
+      ],
+      "book": "sbb"
+    },
+    {
+      "id": "european-sleeper",
+      "fr": "European Sleeper (nuit)",
+      "en": "European Sleeper (night)",
+      "countries": [
+        "56",
+        "528",
+        "276",
+        "203",
+        "380",
+        "756"
+      ],
+      "res": "yes",
+      "fee": [
+        30,
+        90
+      ],
+      "book": "es"
+    },
+    {
+      "id": "nightjet",
+      "fr": "Nightjet (nuit)",
+      "en": "Nightjet (night)",
+      "countries": [
+        "40",
+        "276",
+        "56",
+        "528",
+        "250",
+        "756",
+        "380",
+        "703",
+        "203",
+        "348",
+        "705",
+        "191",
+        "616"
+      ],
+      "res": "yes",
+      "fee": [
+        15,
+        90
+      ],
+      "book": "nightjet",
+      "noteFr": "Siège, couchette ou cabine : le prix dépend du confort.",
+      "noteEn": "Seat, couchette or cabin: price depends on comfort."
+    },
+    {
+      "id": "en-stockholm",
+      "fr": "EuroNight Hambourg–Stockholm",
+      "en": "EuroNight Hamburg–Stockholm",
+      "countries": [
+        "276",
+        "208",
+        "752"
+      ],
+      "res": "yes",
+      "fee": [
+        30,
+        90
+      ],
+      "book": "interrail"
+    }
+  ],
+  "general": [
+    {
+      "id": "night-other",
+      "fr": "Autre train de nuit",
+      "en": "Other night train",
+      "res": "yes",
+      "fee": [
+        20,
+        80
+      ],
+      "book": "interrail"
+    },
+    {
+      "id": "long-other",
+      "fr": "Autre train grandes lignes",
+      "en": "Other long-distance train",
+      "res": "check",
+      "book": "interrail",
+      "noteFr": "Trajet avec correspondances ? Ajoute chaque train séparément pour plus de précision.",
+      "noteEn": "Changing trains on the way? Add each train as a separate leg for a more precise answer."
+    },
+    {
+      "id": "regional",
+      "fr": "Train régional",
+      "en": "Regional train",
+      "res": "no"
+    },
+    {
+      "id": "bus",
+      "fr": "Bus / ferry (hors pass)",
+      "en": "Bus / ferry (not covered)",
+      "res": "invalid"
+    }
+  ],
+  "cities": {
+    "paris": "250",
+    "lille": "250",
+    "lyon": "250",
+    "marseille": "250",
+    "bordeaux": "250",
+    "toulouse": "250",
+    "montpellier": "250",
+    "nimes": "250",
+    "rennes": "250",
+    "lorient": "250",
+    "grenoble": "250",
+    "strasbourg": "250",
+    "hendaye": "250",
+    "nice": "250",
+    "nantes": "250",
+    "bayonne": "250",
+    "dijon": "250",
+    "avignon": "250",
+    "bruxelles": "56",
+    "brussels": "56",
+    "liege": "56",
+    "anvers": "56",
+    "antwerp": "56",
+    "gand": "56",
+    "ghent": "56",
+    "namur": "56",
+    "amsterdam": "528",
+    "rotterdam": "528",
+    "utrecht": "528",
+    "la haye": "528",
+    "the hague": "528",
+    "luxembourg": "442",
+    "berlin": "276",
+    "hambourg": "276",
+    "hamburg": "276",
+    "francfort": "276",
+    "frankfurt": "276",
+    "cologne": "276",
+    "koln": "276",
+    "munich": "276",
+    "munchen": "276",
+    "augsbourg": "276",
+    "augsburg": "276",
+    "constance": "276",
+    "konstanz": "276",
+    "aix-la-chapelle": "276",
+    "aachen": "276",
+    "stuttgart": "276",
+    "dresde": "276",
+    "dresden": "276",
+    "leipzig": "276",
+    "nuremberg": "276",
+    "nurnberg": "276",
+    "vienne": "40",
+    "vienna": "40",
+    "wien": "40",
+    "salzbourg": "40",
+    "salzburg": "40",
+    "innsbruck": "40",
+    "villach": "40",
+    "graz": "40",
+    "geneve": "756",
+    "geneva": "756",
+    "lausanne": "756",
+    "berne": "756",
+    "bern": "756",
+    "bale": "756",
+    "basel": "756",
+    "zurich": "756",
+    "olten": "756",
+    "lugano": "756",
+    "coire": "756",
+    "chur": "756",
+    "arosa": "756",
+    "brigue": "756",
+    "brig": "756",
+    "zermatt": "756",
+    "milan": "380",
+    "milano": "380",
+    "turin": "380",
+    "torino": "380",
+    "rome": "380",
+    "roma": "380",
+    "florence": "380",
+    "firenze": "380",
+    "venise": "380",
+    "venice": "380",
+    "venezia": "380",
+    "naples": "380",
+    "napoli": "380",
+    "bologne": "380",
+    "bologna": "380",
+    "come": "380",
+    "como": "380",
+    "syracuse": "380",
+    "siracusa": "380",
+    "catane": "380",
+    "catania": "380",
+    "palerme": "380",
+    "palermo": "380",
+    "madrid": "724",
+    "barcelone": "724",
+    "barcelona": "724",
+    "bilbao": "724",
+    "grenade": "724",
+    "granada": "724",
+    "gerone": "724",
+    "girona": "724",
+    "seville": "724",
+    "sevilla": "724",
+    "valence": "724",
+    "valencia": "724",
+    "saint-sebastien": "724",
+    "san sebastian": "724",
+    "lisbonne": "620",
+    "lisbon": "620",
+    "lisboa": "620",
+    "porto": "620",
+    "lagos": "620",
+    "faro": "620",
+    "copenhague": "208",
+    "copenhagen": "208",
+    "stockholm": "752",
+    "malmo": "752",
+    "goteborg": "752",
+    "gothenburg": "752",
+    "lulea": "752",
+    "kiruna": "752",
+    "boden": "752",
+    "oslo": "578",
+    "bergen": "578",
+    "narvik": "578",
+    "trondheim": "578",
+    "tromso": "578",
+    "helsinki": "246",
+    "rovaniemi": "246",
+    "varsovie": "616",
+    "warsaw": "616",
+    "cracovie": "616",
+    "krakow": "616",
+    "gdansk": "616",
+    "prague": "203",
+    "praha": "203",
+    "brno": "203",
+    "bratislava": "703",
+    "vrutky": "703",
+    "kosice": "703",
+    "budapest": "348",
+    "ljubljana": "705",
+    "ljubjlana": "705",
+    "bled": "705",
+    "lesce-bled": "705",
+    "bohinjska bistrica": "705",
+    "zagreb": "191",
+    "split": "191",
+    "belgrade": "688",
+    "beograd": "688",
+    "londres": "826",
+    "london": "826",
+    "edimbourg": "826",
+    "edinburgh": "826",
+    "moscou": "643",
+    "moscow": "643",
+    "sebej": "643",
+    "sebezh": "643",
+    "riga": "428",
+    "nairobi": "404",
+    "mombasa": "404",
+    "denver": "840",
+    "san francisco": "840",
+    "emeryville": "840",
+    "chicago": "840",
+    "new york": "840"
+  }
+}

@@ -1916,3 +1916,78 @@ html, body { overflow-x: hidden; }
 @keyframes rs-bp-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rs-bp-panel-in { animation: none; } }
 @media (max-width: 575.98px) { .rs-bp-ticket.is-active::after { display: none; } }
+
+/* ─── Réservations Interrail (onglet Interrail) ──────────────────────────── */
+.rs-search {
+  background: #fff; border: 1px solid rgba(47, 72, 88, .14); border-radius: 1rem;
+  padding: 1.25rem; box-shadow: 0 6px 24px rgba(15, 26, 48, .06);
+}
+.rs-search-head { display: flex; gap: .85rem; align-items: flex-start; margin-bottom: 1rem; }
+.rs-search-icon {
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: .7rem; display: grid; place-items: center;
+  font-size: 1.2rem; background: var(--rs-yellow); color: var(--rs-navy);
+}
+.rs-search-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--rs-navy); margin: 0 0 .15rem; }
+.rs-search-lead { margin: 0; color: #6c757d; font-size: .9rem; }
+.rs-search-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; }
+.rs-search-field { display: flex; flex-direction: column; flex: 1 1 11rem; min-width: 0; margin: 0; }
+.rs-search-field > span { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #6c757d; font-weight: 600; margin-bottom: .2rem; }
+.rs-search-swap {
+  border: 1px solid rgba(47, 72, 88, .2); background: #fff; color: var(--rs-navy);
+  border-radius: 50%; width: 2.4rem; height: 2.4rem; flex: none;
+}
+.rs-search-swap:hover { background: var(--rs-light); }
+.rs-search-go {
+  border: 0; border-radius: 999px; background: var(--rs-navy); color: #fff; font-weight: 600;
+  padding: .55rem 1.3rem; flex: none;
+}
+.rs-search-go:hover { background: var(--rs-royal); color: var(--rs-yellow); }
+.rs-search-missing { margin: .75rem 0 0; color: #a93226; font-size: .9rem; }
+.rs-search-route { margin: 1.1rem 0 .6rem; font-weight: 700; color: var(--rs-navy); font-size: 1.05rem; }
+.rs-search-route .bi { color: #adb5bd; margin: 0 .3rem; }
+.rs-search-pass {
+  border-radius: .8rem; background: var(--rs-light); padding: .9rem 1rem; border-left: 4px solid #adb5bd;
+}
+.rs-search-pass.is-yes { border-left-color: #d9822b; }
+.rs-search-pass.is-opt { border-left-color: var(--rs-yellow); }
+.rs-search-pass.is-no { border-left-color: #2a9d8f; }
+.rs-search-pass.is-invalid, .rs-search-pass.is-outside { border-left-color: #c0392b; }
+.rs-search-train { font-size: .9rem; color: #495057; margin-bottom: .35rem; }
+.rs-search-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.rs-search-badge { font-weight: 700; color: var(--rs-navy); font-size: 1.02rem; }
+.is-yes .rs-search-badge { color: #b5651d; }
+.is-no .rs-search-badge { color: #1f7a6f; }
+.is-invalid .rs-search-badge, .is-outside .rs-search-badge { color: #a93226; }
+.rs-search-fee { font-weight: 600; background: #fff; border-radius: 999px; padding: .05rem .65rem; border: 1px solid rgba(47, 72, 88, .15); }
+.rs-search-book {
+  display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; text-decoration: none;
+  background: var(--rs-navy); color: #fff; border-radius: 999px; padding: .45rem 1.1rem;
+}
+.rs-search-book:hover { background: var(--rs-royal); color: var(--rs-yellow); }
+.rs-search-tip { margin: .6rem 0 0; color: #495057; font-size: .85rem; }
+.rs-search-note { margin: .5rem 0 0; color: #6c757d; font-size: .78rem; }
+
+/* Réservation en ligne (All Aboard) */
+.rs-aa { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px dashed var(--rs-royal); border-radius: 14px; background: #fff; }
+.rs-aa-title { font-size: 1.05rem; font-weight: 700; color: var(--rs-navy); margin: 0 0 .75rem; }
+.rs-aa-title .bi { color: var(--rs-royal); }
+.rs-aa-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+.rs-aa-form .rs-aa-date { flex: 0 0 170px; }
+.rs-aa-list { margin-top: .9rem; --aa-primary: var(--rs-navy); --aa-secondary: var(--rs-yellow); }
+.rs-aa-list:empty, .rs-aa-checkout:empty { display: none; }
+.rs-aa-checkout { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e9ecef; }
+.rs-aa-sub { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; }
+.rs-aa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; margin-bottom: .6rem; }
+.rs-aa-pax .rs-search-book { border: 0; margin-top: .6rem; }
+.rs-aa-pax .rs-search-book:disabled { opacity: .6; }
+.rs-aa-loading { color: #6c757d; font-size: .9rem; margin: 0; }
+.rs-aa-error { color: #b02a37; font-size: .88rem; margin: .5rem 0 0; }
+.rs-aa-return { border-radius: 10px; padding: .6rem .9rem; font-size: .9rem; margin: 0 0 1rem; }
+.rs-aa-return.is-ok { background: #d1e7dd; color: #0f5132; }
+.rs-aa-return.is-cancel { background: #f8d7da; color: #842029; }
+@media (max-width: 575.98px) { .rs-aa-form .rs-aa-date { flex: 1 1 100%; } }
+@media (max-width: 575.98px) {
+  .rs-search { padding: 1rem .85rem; }
+  .rs-search-swap { display: none; }
+  .rs-search-go { width: 100%; }
+}

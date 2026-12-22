@@ -251,6 +251,7 @@ const CITY_TO_COORDS = {
   'denver':        [39.739, -104.984],
   'san francisco': [37.774, -122.419],
   'emeryville':    [37.831, -122.285],
+  'oakland':       [37.794, -122.272],
   'sacramento':    [38.581, -121.494],
   'chicago':       [41.878, -87.630],
   'new york':      [40.712, -74.006],
@@ -1330,3 +1331,306 @@ function initBonsPlansTabs() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBonsPlansTabs);
 else initBonsPlansTabs();
+
+// ─── RÉSERVATIONS INTERRAIL (onglet Interrail) ──────────────────────────────────
+// Départ + arrivée → réservation obligatoire ou non avec un pass Interrail,
+// prix indicatif et site où réserver (données : reservations.json).
+
+let _resaData = null;
+function loadResaData() {
+  return _resaData ||= fetch(BASE + 'reservations.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+}
+
+const RESA_T = LANG === 'en' ? {
+  title: 'Interrail seat reservations',
+  lead: 'Enter your trip: find out if a reservation is required with your pass, roughly how much, and where to book it.',
+  from: 'From', to: 'To', search: 'Search', swap: 'Swap',
+  likely: 'Likely train',
+  yes: 'Seat reservation required', opt: 'Optional reservation', no: 'No reservation: hop on with your pass',
+  invalid: 'Pass not accepted on this train: buy a ticket', outside: 'Outside the Interrail area', check: 'Check in the Rail Planner app',
+  book: 'Book your seat on', change: 'Changing trains? Search each train separately for the exact reservation rules.',
+  note: 'Indicative pass-holder fees (2nd class). Always check in the Rail Planner app.',
+  missing: 'Enter a departure and an arrival.',
+} : {
+  title: 'Réservations Interrail',
+  lead: 'Indique ton trajet : découvre si une réservation est obligatoire avec ton pass, combien elle coûte environ et où la faire.',
+  from: 'Départ', to: 'Arrivée', search: 'Rechercher', swap: 'Inverser',
+  likely: 'Train probable',
+  yes: 'Réservation obligatoire', opt: 'Réservation facultative', no: 'Sans réservation : monte avec ton pass',
+  invalid: 'Pass non accepté sur ce train : billet à acheter', outside: 'Hors zone Interrail', check: 'À vérifier dans l\'application Rail Planner',
+  book: 'Réserve ta place sur', change: 'Avec correspondances ? Recherche chaque train séparément pour connaître ses règles de réservation.',
+  note: 'Prix indicatifs pour titulaires du pass (2de classe). Vérifie toujours dans l\'application Rail Planner.',
+  missing: 'Indique un départ et une arrivée.',
+};
+
+const resaKey = s => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const resaEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Train le plus probable entre deux villes (d'après leurs pays)
+function resaGuess(D, from, to) {
+  const ka = resaKey(from), kb = resaKey(to);
+  const ca = D.cities[ka] || null, cb = D.cities[kb] || null;
+  if ([ca, cb].some(c => c && D.outside.includes(c))) return { res: 'outside' };
+  if (!ca || !cb || [ca, cb].some(c => !D.interrail.includes(c))) return { res: 'check', book: 'interrail' };
+  if (ca === cb) return (D.countries[ca] || [])[0] || { res: 'check', book: 'interrail' };
+  const served = o => !o.cities || (o.cities.includes(ka) && o.cities.includes(kb));
+  const intl = D.international.find(o => (!o.must || [ca, cb].includes(o.must)) && o.countries.includes(ca) && o.countries.includes(cb) && served(o));
+  return intl ? { ...intl, intl: true } : { res: 'check', book: 'interrail', change: true };
+}
+
+// ─── RÉSERVATION EN LIGNE VIA ALL ABOARD (allaboard.eu) ─────────────────────────
+// Tout se passe dans le navigateur avec une clé publique restreinte
+// (live + live:payments:stripe) : recherche des gares, horaires et prix
+// passholder (embed <aa-journey-list> avec le pass Interrail en carte de
+// voyage), puis createBooking → updateBooking → createOrder → createPayment
+// et redirection vers la page de paiement hébergée par All Aboard.
+// Config : allaboard.json (clé vide = fonction désactivée).
+
+let _aaConf;
+function loadAAConf() {
+  return _aaConf ||= fetch(BASE + 'allaboard.json').then(r => (r.ok ? r.json() : null))
+    .then(c => (c && c.publicKey ? c : null)).catch(() => null);
+}
+const aaHost = c => (c.env === 'live' ? 'allaboard.eu' : 'test.allaboard.eu');
+const aaApi = c => (c.env === 'live' ? 'https://api-gateway.allaboard.eu' : 'https://test.api-gateway.allaboard.eu');
+const aaSession = (() => {
+  let id; try { id = sessionStorage.getItem('rs-aa-session'); } catch {}
+  if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); try { sessionStorage.setItem('rs-aa-session', id); } catch {} }
+  return id;
+})();
+
+// Littéraux GraphQL : on sérialise les valeurs nous-mêmes (pas de variables,
+// dont les noms de types ne sont pas documentés). Chaînes échappées en JSON,
+// valeurs AA_ENUM(...) écrites telles quelles.
+const AA_ENUM = v => ({ __enum: String(v).replace(/[^A-Z_]/g, '') });
+function gqlLit(v) {
+  if (v && v.__enum) return v.__enum;
+  if (Array.isArray(v)) return `[${v.map(gqlLit).join(', ')}]`;
+  if (v && typeof v === 'object') return `{ ${Object.entries(v).filter(([, x]) => x !== undefined && x !== '').map(([k, x]) => `${k}: ${gqlLit(x)}`).join(', ')} }`;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  return JSON.stringify(String(v ?? ''));
+}
+async function aaGql(c, query, token) {
+  const res = await fetch(aaApi(c), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/graphql-response+json', 'api-key': token || c.publicKey, session: aaSession },
+    body: JSON.stringify({ query }),
+  });
+  const d = await res.json().catch(() => null);
+  if (!d || d.errors?.length) throw new Error(d?.errors?.[0]?.extensions?.code || d?.errors?.[0]?.message || `HTTP ${res.status}`);
+  return d.data;
+}
+
+async function aaFindLocation(c, name) {
+  const d = await aaGql(c, `query { locations(filter: { query: ${gqlLit(name)} }, first: 5) { edges { node { uid name countryCode isMeta } } } }`);
+  const nodes = (d?.locations?.edges || []).map(e => e.node);
+  return nodes.find(n => n.isMeta) || nodes[0] || null;
+}
+
+let _aaScript;
+function aaLoadEmbed(c) {
+  return _aaScript ||= new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = `https://${aaHost(c)}/embed/aa-journey-list.js`;
+    s.onload = ok; s.onerror = ko; document.head.appendChild(s);
+  });
+}
+
+const AA_T = LANG === 'en' ? {
+  title: 'Book your seat now', date: 'Date', pass: 'Interrail pass number (optional)', search: 'Show trains & prices',
+  loading: 'Searching…', notFound: 'Station not found:', error: 'Online booking is unavailable for this trip. Use the link above instead.',
+  who: 'Traveller', first: 'First name', last: 'Last name', email: 'Email', tel: 'Phone', dob: 'Date of birth', passport: 'Passport number', nationality: 'Nationality (e.g. FR)',
+  pay: 'Continue to payment', paying: 'Preparing your booking…', expires: 'Booking held until',
+  powered: 'Booking and payment by All Aboard (allaboard.eu), official prices for pass holders.',
+  done: 'Payment received. Your seat reservation is being issued: you\'ll get it by email from All Aboard (usually within 15 minutes).',
+  cancel: 'Payment cancelled. Your reservation was not charged.',
+} : {
+  title: 'Réserve ta place maintenant', date: 'Date', pass: 'N° de pass Interrail (facultatif)', search: 'Voir les trains et les prix',
+  loading: 'Recherche…', notFound: 'Gare introuvable :', error: 'Réservation en ligne indisponible pour ce trajet. Utilise plutôt le lien ci-dessus.',
+  who: 'Voyageur', first: 'Prénom', last: 'Nom', email: 'E-mail', tel: 'Téléphone', dob: 'Date de naissance', passport: 'N° de passeport', nationality: 'Nationalité (ex. FR)',
+  pay: 'Continuer vers le paiement', paying: 'Préparation de ta réservation…', expires: 'Réservation bloquée jusqu\'à',
+  powered: 'Réservation et paiement par All Aboard (allaboard.eu), prix officiels pour titulaires du pass.',
+  done: 'Paiement reçu. Ta réservation est en cours d\'émission : All Aboard te l\'envoie par e-mail (en général sous 15 minutes).',
+  cancel: 'Paiement annulé. Ta réservation n\'a pas été débitée.',
+};
+
+// Panneau de réservation sous le résultat de la recherche
+function aaBookingPanel(c, box, from, to) {
+  const today = new Date(); today.setDate(today.getDate() + 1);
+  const iso = d => d.toISOString().slice(0, 10);
+  box.innerHTML = `
+    <div class="rs-aa">
+      <h4 class="rs-aa-title"><i class="bi bi-lightning-charge"></i> ${AA_T.title}</h4>
+      <form class="rs-aa-form" novalidate>
+        <label class="rs-search-field rs-aa-date"><span>${AA_T.date}</span>
+          <input type="date" name="date" class="form-control" required value="${iso(today)}" min="${iso(new Date())}" /></label>
+        <label class="rs-search-field"><span>${AA_T.pass}</span>
+          <input type="text" name="pass" class="form-control" autocomplete="off" maxlength="40" /></label>
+        <button type="submit" class="rs-search-go"><i class="bi bi-train-front"></i> ${AA_T.search}</button>
+      </form>
+      <div class="rs-aa-list"></div>
+      <div class="rs-aa-checkout"></div>
+      <p class="rs-search-note"><i class="bi bi-shield-check"></i> ${AA_T.powered}</p>
+    </div>`;
+  const form = box.querySelector('.rs-aa-form');
+  const list = box.querySelector('.rs-aa-list');
+  const checkout = box.querySelector('.rs-aa-checkout');
+  const fail = (msg) => { list.innerHTML = `<p class="rs-aa-error">${resaEsc(msg)}</p>`; };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const date = form.date.value;
+    if (!date) return;
+    const pass = form.pass.value.trim();
+    const passengers = [{ type: 'ADULT', travelCards: [{ code: 'aatc_interrail', ...(pass ? { identifier: pass } : {}) }] }];
+    checkout.innerHTML = '';
+    list.innerHTML = `<p class="rs-aa-loading">${AA_T.loading}</p>`;
+    try {
+      const [o, d] = await Promise.all([aaFindLocation(c, from), aaFindLocation(c, to), aaLoadEmbed(c)]);
+      if (!o || !d) return fail(`${AA_T.notFound} ${!o ? from : to}`);
+      list.innerHTML = '';
+      const el = document.createElement('aa-journey-list');
+      Object.entries({
+        publicApiKey: c.publicKey, origin: o.uid, destination: d.uid, departureDate: date,
+        language: LANG === 'en' ? 'en' : 'fr', currency: 'EUR', theme: 'light', sessionId: aaSession,
+        getOfferButtonLabel: LANG === 'en' ? 'See price' : 'Voir le prix',
+        selectOfferButtonLabel: LANG === 'en' ? 'Book' : 'Réserver',
+      }).forEach(([k, v]) => el.setAttribute(k, v));
+      el.passengers = passengers;
+      el.addEventListener('aa-journey-list-error', () => fail(AA_T.error));
+      el.addEventListener('aa-journey-list-select', ev => aaCheckout(c, checkout, ev.detail.journeyOfferId, passengers));
+      list.appendChild(el);
+    } catch { fail(AA_T.error); }
+  });
+}
+
+// Offre choisie → réservation → coordonnées → paiement
+async function aaCheckout(c, box, offerId, passengers) {
+  box.innerHTML = `<p class="rs-aa-loading">${AA_T.paying}</p>`;
+  const P = passengers.map(p => ({ ...p, type: AA_ENUM(p.type) }));
+  try {
+    const d = await aaGql(c, `mutation { createBooking(offerIds: ${gqlLit([offerId])}, passengers: ${gqlLit(P)}, lang: ${gqlLit(LANG === 'en' ? 'en' : 'fr')}) {
+      id expiresAt passengers { id } requirements { passportNumber dateOfBirth nationality email tel } } }`);
+    const b = d.createBooking;
+    const req = b.requirements || {};
+    const field = (name, label, type = 'text', extra = '') =>
+      `<label class="rs-search-field"><span>${label}</span><input name="${name}" type="${type}" class="form-control" required ${extra} /></label>`;
+    box.innerHTML = `
+      <form class="rs-aa-pax" novalidate>
+        <h5 class="rs-aa-sub">${AA_T.who}</h5>
+        <div class="rs-aa-grid">
+          ${field('firstName', AA_T.first, 'text', 'autocomplete="given-name" maxlength="60"')}
+          ${field('lastName', AA_T.last, 'text', 'autocomplete="family-name" maxlength="60"')}
+          ${field('email', AA_T.email, 'email', 'autocomplete="email" maxlength="120"')}
+          ${field('tel', AA_T.tel, 'tel', 'autocomplete="tel" maxlength="30" placeholder="+33…"')}
+          ${req.dateOfBirth ? field('dateOfBirth', AA_T.dob, 'date') : ''}
+          ${req.passportNumber ? field('passportNumber', AA_T.passport, 'text', 'maxlength="30"') : ''}
+          ${req.nationality ? field('nationality', AA_T.nationality, 'text', 'maxlength="2" pattern="[A-Za-z]{2}"') : ''}
+        </div>
+        ${b.expiresAt ? `<p class="rs-search-note">${AA_T.expires} ${new Date(b.expiresAt).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>` : ''}
+        <button type="submit" class="rs-search-book"><i class="bi bi-credit-card"></i> ${AA_T.pay}</button>
+        <p class="rs-aa-error" hidden></p>
+      </form>`;
+    const f = box.querySelector('form');
+    const err = f.querySelector('.rs-aa-error');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const btn = f.querySelector('button'); btn.disabled = true; err.hidden = true;
+      const v = Object.fromEntries(new FormData(f).entries());
+      if (v.nationality) v.nationality = v.nationality.toUpperCase();
+      try {
+        await aaGql(c, `mutation { updateBooking(id: ${gqlLit(b.id)}, passengers: ${gqlLit([{ id: b.passengers[0].id, ...v, isContactPerson: true }])}) { id } }`);
+        const o = (await aaGql(c, `mutation { createOrder(booking: ${gqlLit(b.id)}) { id accessToken { token } } }`)).createOrder;
+        const back = location.href.split('#')[0].replace(/[?&]aa=[^&#]*/g, '');
+        const sep = back.includes('?') ? '&' : '?';
+        const p = (await aaGql(c, `mutation { createPayment(orderId: ${gqlLit(o.id)}, successUrl: ${gqlLit(`${back}${sep}aa=ok#bp-interrail`)}, cancelUrl: ${gqlLit(`${back}${sep}aa=cancel#bp-interrail`)}, language: ${gqlLit(LANG === 'en' ? 'en' : 'fr')}) { url } }`, o.accessToken?.token)).createPayment;
+        if (!/^https:\/\//.test(p?.url || '')) throw new Error('no url');
+        location.href = p.url;
+      } catch { err.textContent = AA_T.error; err.hidden = false; btn.disabled = false; }
+    });
+  } catch { box.innerHTML = `<p class="rs-aa-error">${AA_T.error}</p>`; }
+}
+
+// Retour de la page de paiement (?aa=ok / ?aa=cancel)
+function aaReturnNotice(root) {
+  const st = new URLSearchParams(location.search).get('aa');
+  if (!root || !['ok', 'cancel'].includes(st)) return;
+  const n = document.createElement('p');
+  n.className = `rs-aa-return is-${st}`;
+  n.innerHTML = `<i class="bi bi-${st === 'ok' ? 'check-circle' : 'x-circle'}"></i> ${st === 'ok' ? AA_T.done : AA_T.cancel}`;
+  root.prepend(n);
+  history.replaceState(null, '', location.href.replace(/[?&]aa=[^&#]*/, ''));
+}
+
+async function initRailSearch(root) {
+  if (!root) return;
+  const [D, aa] = await Promise.all([loadResaData(), loadAAConf()]);
+  if (!D) return;
+  const L = LANG;
+  const listId = 'rs-search-cities';
+  const cityList = Object.keys(D.cities).map(c => c.replace(/(^|[\s-])\p{L}/gu, m => m.toUpperCase()));
+
+  root.classList.add('rs-search');
+  root.innerHTML = `
+    <div class="rs-search-head">
+      <i class="bi bi-ticket-detailed rs-search-icon" aria-hidden="true"></i>
+      <div>
+        <h3 class="rs-search-title">${RESA_T.title}</h3>
+        <p class="rs-search-lead">${RESA_T.lead}</p>
+      </div>
+    </div>
+    <form class="rs-search-form" novalidate>
+      <label class="rs-search-field"><span>${RESA_T.from}</span>
+        <input type="text" name="from" class="form-control" list="${listId}" autocomplete="off" placeholder="${L === 'en' ? 'Brussels' : 'Bruxelles'}" /></label>
+      <button type="button" class="rs-search-swap" title="${RESA_T.swap}" aria-label="${RESA_T.swap}"><i class="bi bi-arrow-left-right"></i></button>
+      <label class="rs-search-field"><span>${RESA_T.to}</span>
+        <input type="text" name="to" class="form-control" list="${listId}" autocomplete="off" placeholder="Milan" /></label>
+      <button type="submit" class="rs-search-go"><i class="bi bi-search"></i> ${RESA_T.search}</button>
+      <datalist id="${listId}">${cityList.map(c => `<option value="${resaEsc(c)}">`).join('')}</datalist>
+    </form>
+    <div class="rs-search-out" aria-live="polite"></div>`;
+  aaReturnNotice(root);
+
+  const form = root.querySelector('form');
+  const out = root.querySelector('.rs-search-out');
+  const fee = o => {
+    if (!o.fee || !(o.fee[0] || o.fee[1])) return '';
+    const [a, b] = o.fee;
+    return L === 'en' ? (a === b ? `≈ €${a}` : `≈ €${a}–${b}`) : (a === b ? `≈ ${a} €` : `≈ ${a}–${b} €`);
+  };
+
+  root.querySelector('.rs-search-swap').addEventListener('click', () => {
+    const [a, b] = [form.from.value, form.to.value];
+    form.from.value = b; form.to.value = a;
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const from = form.from.value.trim(), to = form.to.value.trim();
+    if (!from || !to) { out.innerHTML = `<p class="rs-search-missing">${RESA_T.missing}</p>`; return; }
+
+    const g = resaGuess(D, from, to);
+    const op = g.book && D.operators[g.book];
+    const tip = g.change || g.res === 'check' ? RESA_T.change : (L === 'en' ? g.noteEn : g.noteFr);
+
+    out.innerHTML = `
+      <div class="rs-search-route">${resaEsc(from)} <i class="bi bi-arrow-right"></i> ${resaEsc(to)}</div>
+      <div class="rs-search-pass is-${g.res}">
+        ${g.fr ? `<div class="rs-search-train">${RESA_T.likely} : <strong>${resaEsc(g[L] || g.fr)}</strong></div>` : ''}
+        <div class="rs-search-verdict"><span class="rs-search-badge">${RESA_T[g.res]}</span>
+          ${g.res === 'yes' || g.res === 'opt' ? `<span class="rs-search-fee">${fee(g)}</span>` : ''}</div>
+        ${op && !['no', 'outside'].includes(g.res) ? `<a class="rs-search-book" href="${op.url}" target="_blank" rel="noopener">${RESA_T.book} ${resaEsc(op.name)} <i class="bi bi-box-arrow-up-right"></i></a>` : ''}
+        ${tip ? `<p class="rs-search-tip">${resaEsc(tip)}</p>` : ''}
+        <p class="rs-search-note"><i class="bi bi-info-circle"></i> ${RESA_T.note}</p>
+      </div>
+      <div class="rs-aa-slot"></div>`;
+    if (aa && !['no', 'outside', 'invalid'].includes(g.res)) aaBookingPanel(aa, out.querySelector('.rs-aa-slot'), from, to);
+  });
+}
+
+function initHomeRailSearch() {
+  initRailSearch(document.getElementById('rs-resa-planner'));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomeRailSearch);
+else initHomeRailSearch();
